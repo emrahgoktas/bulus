@@ -67,6 +67,7 @@ export function Gallery({
           sizes={sizes}
           preload={priority}
           className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+          style={cover.position ? { objectPosition: cover.position } : undefined}
         />
         <span className="absolute right-3 bottom-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
           {images.length} fotoğraf
@@ -129,7 +130,14 @@ export function Gallery({
                     onClick={() => setIndex(imageIndex)}
                     aria-label={`${imageIndex + 1}. fotoğrafı göster`}
                   >
-                    <Image src={image.src} alt="" fill sizes="96px" className="object-cover" />
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                      style={image.position ? { objectPosition: image.position } : undefined}
+                    />
                   </button>
                 ))}
               </div>

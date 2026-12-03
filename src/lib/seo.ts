@@ -70,7 +70,7 @@ export function lodgingJsonLd() {
         availableLanguage: "Turkish",
       },
     ],
-    image: [absoluteUrl("/logo.png"), absoluteUrl("/images/living-bright.jpg")],
+    image: [absoluteUrl("/logo.png"), absoluteUrl("/images/oda-marmara-genel-1.jpg")],
     priceRange: site.priceRange,
     currenciesAccepted: "TRY",
     paymentAccepted: "Telefon ile netleştirilir",
