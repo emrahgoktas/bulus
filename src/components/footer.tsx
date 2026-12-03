@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PhoneTextLink, WhatsAppTextLink } from "@/components/cta-buttons";
 import { Logo } from "@/components/logo";
 import { MapEmbed } from "@/components/map-section";
+import { legalLinks } from "@/lib/legal";
 import { districtLinks, formattedAddress, navItems, site } from "@/lib/site";
 
 export function Footer() {
@@ -41,6 +42,16 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm font-bold text-ink">Kurumsal</p>
+          <ul className="mt-3 space-y-2">
+            {legalLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-sm text-muted hover:text-ink">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <p className="text-sm font-bold text-ink">İletişim</p>
@@ -62,7 +73,18 @@ export function Footer() {
         <MapEmbed />
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-muted">© 2026 {site.host}. Tüm hakları saklıdır.</p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 {site.host}. Tüm hakları saklıdır.</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {legalLinks.map((item) => (
+              <li key={`bottom-${item.href}`}>
+                <Link href={item.href} className="hover:text-ink">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bursaapartbulus.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bursaapartbulus.com";
 
 export const site = {
   name: "Buluş Apart",
@@ -53,6 +53,10 @@ const pageNames: Record<string, string> = {
   "/iletisim": "iletişim",
   "/osmangazi": "Osmangazi apart",
   "/altiparmak": "Altıparmak apart",
+  "/hakkimizda": "hakkımızda",
+  "/kvkk": "KVKK",
+  "/gizlilik-politikasi": "gizlilik politikası",
+  "/cerez-politikasi": "çerez politikası",
 };
 
 export function pageNameFromPath(pathname: string) {
