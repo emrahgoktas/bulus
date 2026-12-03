@@ -1,11 +1,24 @@
 import Script from "next/script";
+import { getGoogleAdsId } from "@/lib/ads";
 
 export function Analytics() {
+  const googleAdsId = getGoogleAdsId();
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.match(/^[a-z0-9]+$/i)?.[0];
   const hotjarId = process.env.NEXT_PUBLIC_HOTJAR_ID?.match(/^\d+$/)?.[0];
 
   return (
     <>
+      {googleAdsId ? (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-ads-gtag" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${googleAdsId}');`}
+          </Script>
+        </>
+      ) : null}
       {clarityId ? (
         <Script id="microsoft-clarity" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { onPhoneConversionClick } from "@/components/cta-buttons";
 import { phoneHref, site } from "@/lib/site";
 
 export default function GlobalError({
@@ -42,6 +43,7 @@ export default function GlobalError({
             </button>
             <a
               href={phoneHref()}
+              onClick={onPhoneConversionClick}
               style={{
                 display: "inline-flex",
                 alignItems: "center",

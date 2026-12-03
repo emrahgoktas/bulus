@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { PhoneTextLink, WhatsAppTextLink } from "@/components/cta-buttons";
 import { Logo } from "@/components/logo";
 import { MapEmbed } from "@/components/map-section";
-import { districtLinks, formattedAddress, navItems, phoneHref, site, whatsappHref } from "@/lib/site";
+import { districtLinks, formattedAddress, navItems, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -45,14 +46,12 @@ export function Footer() {
           <p className="text-sm font-bold text-ink">İletişim</p>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>
-              <a className="font-semibold text-ink" href={phoneHref()}>
-                {site.phoneDisplay}
-              </a>
+              <PhoneTextLink className="font-semibold text-ink">{site.phoneDisplay}</PhoneTextLink>
             </li>
             <li>
-              <a className="font-semibold text-ink" href={whatsappHref("iletişim")} target="_blank" rel="noopener noreferrer">
+              <WhatsAppTextLink pageName="iletişim" className="font-semibold text-ink">
                 WhatsApp
-              </a>
+              </WhatsAppTextLink>
             </li>
             <li>{formattedAddress()}</li>
             <li>7/24</li>
