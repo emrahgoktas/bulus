@@ -21,7 +21,7 @@ Görseller `next/image` ile WebP/AVIF olarak sunulur. Bunun için site `next sta
 ## Yayına almadan önce
 
 1. `src/lib/site.ts` içindeki telefon, WhatsApp, e-posta, adres ve harita sorgusunu gerçek bilgilerle değiştirin.
-2. Site adresi `https://bursaapartbulus.com` olarak ayarlıdır. Farklı bir adres için `.env.local` içine `NEXT_PUBLIC_SITE_URL` yazın.
+2. Site adresi `https://www.bursaapartbulus.com` olarak ayarlıdır (canonical, og:url ve sitemap www’lu). Farklı bir adres için `.env.local` içine `NEXT_PUBLIC_SITE_URL` yazın.
 3. `public/images` altındaki stok fotoğrafları kendi daire fotoğraflarınızla değiştirin.
 4. `src/lib/content.ts` içindeki misafir yorumlarını gerçek yorumlarla değiştirin. Uydurma yıldıza veya puan şemasına yer verilmedi.
 5. Microsoft Clarity veya Hotjar için `.env.local` içine `NEXT_PUBLIC_CLARITY_ID` ya da `NEXT_PUBLIC_HOTJAR_ID` ekleyin. Boşsa kod sayfaya eklenmez.
@@ -38,3 +38,7 @@ Görseller `next/image` ile WebP/AVIF olarak sunulur. Bunun için site `next sta
 - `/osmangazi`
 - `/altiparmak`
 - `/iletisim`
+- `/hakkimizda`
+- `/kvkk`
+- `/gizlilik-politikasi`
+- `/cerez-politikasi`

@@ -349,24 +349,24 @@ export const osmangaziPage: LandingPage = {
   path: "/osmangazi",
   navLabel: "Osmangazi",
   whatsappLabel: "Osmangazi apart",
-  title: "Osmangazi Apart | Bursa Günlük | bursaapartbulus.com",
+  title: "Osmangazi Apart | Heykel, Setbaşı | bursaapartbulus.com",
   description:
-    "Osmangazi apart daire. Bursa merkezde günlük, saatlik, haftalık ve aylık eşyalı konaklama. Altıparmak ve Heykel. bursaapartbulus.com",
-  h1: "Bursa Apart Osmangazi: Günlükten Aylığa",
+    "Osmangazi apart: Heykel, Setbaşı ve Kent Meydanı çevresinde günlük, saatlik, haftalık ve aylık eşyalı daire. Başlangıç fiyatı ve müsaitlik için ara / WhatsApp. bursaapartbulus.com",
+  h1: "Osmangazi Apart: Heykel, Setbaşı ve Kent Meydanı",
   subtitle:
-    "Bursa'nın merkez ilçesinde, işinize ve ulaşımınıza yakın eşyalı daire. Süreyi siz söyleyin, daireyi birlikte seçelim.",
+    "Heykel ve Setbaşı aksına, Kent Meydanı çevresine yakın eşyalı daire. Başlangıç fiyatı ve müsaitlik için ara / WhatsApp.",
   hero: hero.genel3,
   gallery: [hero.genel3, hero.genel1, hero.banyo],
-  introTitle: "Bursa apart Osmangazi merkezde",
+  introTitle: "Heykel, Setbaşı ve Kent Meydanı’nda Osmangazi apart",
   paragraphs: [
-    "Osmangazi, Bursa'nın merkez ilçesidir. Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık arayan misafirler için Altıparmak, Heykel ve Setbaşı çevresinde eşyalı daire hazırlarız.",
-    "Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık planların hepsinde aynı telefon hattı geçerlidir. Altıparmak, Heykel, Setbaşı ve çarşı çevresinden kişi sayınıza uygun olanı ayırırız.",
-    "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa. Giriş saatini ve güncel fotoğrafı ayırtmadan önce WhatsApp’tan göndeririz.",
+    "Osmangazi, Bursa’nın merkez ilçesidir. Bursa apart Osmangazi arayanlar için Heykel ve Setbaşı çevresinde, Kent Meydanı’na yürüme mesafesindeki eşyalı dairelerle günlük, saatlik, haftalık ve aylık konaklama sunarız. Kent Meydanı apart veya Kent Meydanı günlük apart arıyorsanız aynı hattan müsaitliği sorun.",
+    "Heykel tarafında kısa konaklama, Setbaşı çevresinde biraz daha sakin sokaklar sık tercih edilir. Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık planların hepsinde aynı telefon hattı geçerlidir; Altıparmak, Heykel, Setbaşı, Kent Meydanı ve çarşı çevresinden kişi sayınıza uygun olanı ayırırız.",
+    "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa. Net TL listesi sitede yoktur; başlangıç fiyatı ve müsaitlik için ara / WhatsApp. Giriş saatini ve güncel fotoğrafı ayırtmadan önce göndeririz.",
   ],
   highlights: [
-    { title: "Dört süre", text: "Saatlik, günlük, haftalık ve aylık aynı ilçede." },
-    { title: "Ulaşım", text: "Merkez hatlara ve çarşıya yakın daireler." },
-    { title: "Tek hat", text: "Hangi süre olursa olsun 7/24 aynı numaradasınız." },
+    { title: "Heykel & Setbaşı", text: "Merkez aksına ve bilinen duraklara yakın daireler." },
+    { title: "Kent Meydanı", text: "Kent Meydanı çevresi için günlük ve kısa süreli seçenek." },
+    { title: "Tek hat", text: "Başlangıç fiyatı ve müsaitlik için 7/24 ara / WhatsApp." },
   ],
   apartmentIds: [
     "altiparmak-suit",
@@ -380,22 +380,22 @@ export const osmangaziPage: LandingPage = {
     {
       question: "Osmangazi'de hangi çevrelerde daireniz var?",
       answer:
-        "Altıparmak, Heykel, Setbaşı ve çarşı çevresi. Güncel boş daire hangi sokaktaysa onu söyleriz.",
+        "Heykel, Setbaşı, Kent Meydanı, Altıparmak ve çarşı çevresi. Güncel boş daire hangi sokaktaysa onu söyleriz.",
     },
     {
-      question: "Merkeze ulaşım nasıl?",
+      question: "Heykel veya Setbaşı’na yakın daire istersek?",
       answer:
-        "Daireler ilçe merkezindedir. Çoğunda çarşıya ve ana duraklara yürüme mesafesi vardır. Tam süreyi daire belli olunca tarif ederiz.",
+        "Tercihinizi baştan yazın. Heykel aksı veya Setbaşı tarafı için o an müsait olan daireyi ve konumunu paylaşırız.",
     },
     {
-      question: "Günlük ve aylık aynı daire mi?",
+      question: "Kent Meydanı’na uzaklık nasıl?",
       answer:
-        "Hayır. Kısa konaklama için stüdyo ve 1+1, uzun kalış için daha geniş daireler öne çıkar. İhtiyacınızı söylemeniz yeterli.",
+        "Çoğu dairemiz Kent Meydanı ve merkez duraklara yürüme veya kısa mesafe içindedir. Tam süreyi seçilen daireye göre tarif ederiz.",
     },
     {
-      question: "Otopark var mı?",
+      question: "Fiyatı sitede görebiliyor muyum?",
       answer:
-        "Her dairede otopark yoktur. Aracınız varsa baştan söyleyin, uygun olan seçeneği bakalım.",
+        "Hayır, net TL fiyatı sitede yayımlamıyoruz. Başlangıç fiyatı ve müsaitlik için ara / WhatsApp; süre ve kişi sayısına göre güncel rakamı söyleriz.",
     },
     {
       question: "Rezervasyon nasıl yapılıyor?",
@@ -403,8 +403,8 @@ export const osmangaziPage: LandingPage = {
         "Telefon veya WhatsApp ile. Online ödeme yok. Tarih, kişi sayısı ve süre netleşince daireyi ayırırız.",
     },
   ],
-  finalTitle: "Osmangazi'de yer sorun",
-  finalText: "Mahalle tercihiniz varsa yazın. Yoksa merkeze en uygun boş daireyi önerelim.",
+  finalTitle: "Heykel, Setbaşı veya Kent Meydanı için yer sorun",
+  finalText: "Mahalle tercihiniz varsa yazın. Başlangıç fiyatı ve müsaitlik için ara / WhatsApp; merkeze en uygun boş daireyi önerelim.",
   related: [stayLinks.gunluk, stayLinks.aylik, stayLinks.altiparmak],
 };
 
@@ -573,4 +573,8 @@ export const indexableRoutes: {
   { path: osmangaziPage.path, priority: 0.8, changeFrequency: "weekly" },
   { path: altiparmakPage.path, priority: 0.8, changeFrequency: "weekly" },
   { path: contactPage.path, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/hakkimizda", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/kvkk", priority: 0.4, changeFrequency: "monthly" },
+  { path: "/gizlilik-politikasi", priority: 0.4, changeFrequency: "monthly" },
+  { path: "/cerez-politikasi", priority: 0.4, changeFrequency: "monthly" },
 ];

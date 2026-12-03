@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const siteUrl = "https://bursaapartbulus.com";
+const siteUrl = "https://www.bursaapartbulus.com";
 
 const nextConfig: NextConfig = {
   env: {
