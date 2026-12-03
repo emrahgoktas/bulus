@@ -1,11 +1,11 @@
 import { Breadcrumb } from "@/components/breadcrumb";
-import { PhoneLink, WhatsAppLink } from "@/components/cta-buttons";
+import { PhoneLink, PhoneTextLink, WhatsAppLink, WhatsAppTextLink } from "@/components/cta-buttons";
 import { JsonLd } from "@/components/json-ld";
 import { MapSection } from "@/components/map-section";
 import { Section } from "@/components/section";
 import { contactPage } from "@/lib/content";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { formattedAddress, phoneHref, site, whatsappHref } from "@/lib/site";
+import { formattedAddress, site } from "@/lib/site";
 
 export const metadata = buildMetadata(contactPage);
 
@@ -48,15 +48,13 @@ export default function ContactPage() {
             <div className="rounded-2xl border border-line p-4">
               <dt className="text-sm font-bold text-muted">Telefon</dt>
               <dd className="mt-1 text-lg font-bold text-ink">
-                <a href={phoneHref()}>{site.phoneDisplay}</a>
+                <PhoneTextLink>{site.phoneDisplay}</PhoneTextLink>
               </dd>
             </div>
             <div className="rounded-2xl border border-line p-4">
               <dt className="text-sm font-bold text-muted">WhatsApp</dt>
               <dd className="mt-1 text-lg font-bold text-ink">
-                <a href={whatsappHref("iletişim")} target="_blank" rel="noopener noreferrer">
-                  {site.phoneDisplay}
-                </a>
+                <WhatsAppTextLink pageName="iletişim">{site.phoneDisplay}</WhatsAppTextLink>
               </dd>
             </div>
             <div className="rounded-2xl border border-line p-4 sm:col-span-2">

@@ -1,8 +1,8 @@
 import { Breadcrumb } from "@/components/breadcrumb";
-import { PhoneLink, WhatsAppLink } from "@/components/cta-buttons";
+import { PhoneLink, PhoneTextLink, WhatsAppLink } from "@/components/cta-buttons";
 import { Gallery } from "@/components/gallery";
 import type { Photo } from "@/lib/apartments";
-import { phoneHref, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export function Hero({
   h1,
@@ -32,9 +32,9 @@ export function Hero({
             <WhatsAppLink pageName={pageName} className="w-full sm:w-auto" />
           </div>
           <p className="mt-4 text-sm leading-6 text-muted">
-            <a className="font-bold text-ink underline underline-offset-4" href={phoneHref()}>
+            <PhoneTextLink className="font-bold text-ink underline underline-offset-4">
               {site.phoneDisplay}
-            </a>
+            </PhoneTextLink>
             {" · 7/24 hizmet · Temiz daire · Merkezi konum · Güncel fotoğraf"}
           </p>
         </div>

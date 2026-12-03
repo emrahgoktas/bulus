@@ -1,4 +1,5 @@
-import { mapsEmbedSrc, mapsHref, site, formattedAddress, phoneHref } from "@/lib/site";
+import { PhoneTextLink } from "@/components/cta-buttons";
+import { mapsEmbedSrc, mapsHref, site, formattedAddress } from "@/lib/site";
 
 export function MapEmbed({ className = "" }: { className?: string }) {
   return (
@@ -38,9 +39,9 @@ export function MapSection() {
           <div>
             <dt className="font-bold text-ink">Telefon</dt>
             <dd>
-              <a className="font-semibold text-coral-text underline underline-offset-4" href={phoneHref()}>
+              <PhoneTextLink className="font-semibold text-coral-text underline underline-offset-4">
                 {site.phoneDisplay}
-              </a>
+              </PhoneTextLink>
             </dd>
           </div>
         </dl>
