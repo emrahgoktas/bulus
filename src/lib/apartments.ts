@@ -1,6 +1,8 @@
 export type Photo = {
   src: string;
   alt: string;
+  /** object-position for landscape crops of vertical photos */
+  position?: string;
 };
 
 export type StayKey = "gunluk" | "saatlik" | "haftalik" | "aylik";
@@ -24,38 +26,75 @@ export const stayLabels: Record<StayKey, string> = {
   aylik: "Aylık",
 };
 
+/** Default crop bias: keep gergi tavan + mobilya in 3:2 cards */
+const roomPos = "center 28%";
+const bathPos = "center 35%";
+
 const photo = {
-  livingBright: {
-    src: "/images/living-bright.jpg",
-    alt: "Aydınlık eşyalı apart salonu, koltuk ve geniş pencere",
+  genel1: {
+    src: "/images/oda-marmara-genel-1.jpg",
+    alt: "Buluş Apart marmara desenli gergi tavanlı geniş oda; sarı ve bej koltuklar, yatak ve yuvarlak sehpa",
+    position: roomPos,
   },
-  livingModern: {
-    src: "/images/living-modern.jpg",
-    alt: "Modern apart oturma alanı ve yemek masası",
+  genel2: {
+    src: "/images/oda-marmara-genel-2.jpg",
+    alt: "Buluş Apart oturma alanından yatağa bakış; turuncu-turkuaz ebru tavan ve mermer zemin",
+    position: roomPos,
   },
-  livingCozy: {
-    src: "/images/living-cozy.jpg",
-    alt: "Sıcak tonlarda eşyalı apart oturma odası",
+  genel3: {
+    src: "/images/oda-marmara-genel-3.jpg",
+    alt: "Buluş Apart yuvarlak sehpa merkezli genel oda görünümü, gergi tavan aydınlatması",
+    position: roomPos,
   },
-  livingScandi: {
-    src: "/images/living-scandi.jpg",
-    alt: "Sade ve ferah apart salonu",
+  genel4: {
+    src: "/images/oda-marmara-genel-4.jpg",
+    alt: "Buluş Apart buzdolabı tarafından yatağa bakış; eşyalı geniş apart oda",
+    position: roomPos,
   },
-  bedroomWhite: {
-    src: "/images/bedroom-white.jpg",
-    alt: "Beyaz nevresimli düzenli apart yatak odası",
+  oturma1: {
+    src: "/images/oda-marmara-oturma-1.jpg",
+    alt: "Buluş Apart yataktan oturma alanına bakış; kapı, buzdolabı ve bej koltuk",
+    position: roomPos,
   },
-  bedroomSoft: {
-    src: "/images/bedroom-soft.jpg",
-    alt: "Yumuşak ışık alan apart yatak odası",
+  oturma2: {
+    src: "/images/oda-marmara-oturma-2.jpg",
+    alt: "Buluş Apart oturma köşesi; sarı koltuk, sehpa ve marmara gergi tavan",
+    position: roomPos,
   },
-  bedroomHotel: {
-    src: "/images/bedroom-hotel.jpg",
-    alt: "Temiz çarşaflı apart yatak odası",
+  oturma3: {
+    src: "/images/oda-marmara-oturma-3.jpg",
+    alt: "Buluş Apart bej ve sarı koltuklar ile buzdolabı görünen oturma alanı",
+    position: roomPos,
   },
-  kitchen: {
-    src: "/images/kitchen.jpg",
-    alt: "Küçük mutfak tezgahı ve temel pişirme alanı",
+  oturmaTv: {
+    src: "/images/oda-marmara-oturma-tv.jpg",
+    alt: "Buluş Apart bej koltuk, TV duvarı ve sehpa ile oturma alanı",
+    position: roomPos,
+  },
+  yatakKoltuk: {
+    src: "/images/oda-marmara-yatak-koltuk.jpg",
+    alt: "Buluş Apart sarı koltuk ve çift kişilik yatak yan yana, ebru desenli tavan",
+    position: roomPos,
+  },
+  yatak: {
+    src: "/images/oda-marmara-yatak.jpg",
+    alt: "Buluş Apart yatak, pencere ve havlu süslemeli düzenli yatak alanı; marmara gergi tavan",
+    position: roomPos,
+  },
+  yatakOn: {
+    src: "/images/oda-marmara-yatak-on.jpg",
+    alt: "Buluş Apart yatak önde, havlu kuğu süs ve sarı koltuk; aydınlatmalı gergi tavan",
+    position: roomPos,
+  },
+  gokkusagi: {
+    src: "/images/oda-gokkusagi.jpg",
+    alt: "Buluş Apart gökkuşağı desenli gergi tavanlı koyu stüdyo oda; yatak ve oturma alanı",
+    position: roomPos,
+  },
+  banyo: {
+    src: "/images/banyo.jpg",
+    alt: "Buluş Apart cam kabinli duş, lavabo ve tuvaletli modern banyo",
+    position: bathPos,
   },
 } as const;
 
@@ -70,7 +109,7 @@ export const apartments: Apartment[] = [
     summary:
       "Merkez aksa yakın, çiftler ve kısa iş seyahati için kompakt 1+1. Oturma alanı ve ayrı yatak odası var.",
     stays: ["gunluk", "saatlik", "haftalik"],
-    images: [photo.livingBright, photo.bedroomWhite, photo.kitchen],
+    images: [photo.genel1, photo.yatak, photo.banyo],
   },
   {
     id: "heykel-studio",
@@ -82,7 +121,7 @@ export const apartments: Apartment[] = [
     summary:
       "Kısa giriş ve çıkışlarda pratik, tek alandan oluşan stüdyo. Saatlik ve günlük planlara uygundur.",
     stays: ["gunluk", "saatlik"],
-    images: [photo.bedroomSoft, photo.livingCozy],
+    images: [photo.gokkusagi, photo.oturmaTv],
   },
   {
     id: "setbasi-daire",
@@ -94,7 +133,7 @@ export const apartments: Apartment[] = [
     summary:
       "Biraz daha geniş oturma alanı. Üç kişiye kadar günlük, haftalık ve aylık kalışlarda sorulabilir.",
     stays: ["gunluk", "haftalik", "aylik"],
-    images: [photo.livingModern, photo.bedroomHotel, photo.kitchen],
+    images: [photo.genel2, photo.yatakOn, photo.banyo],
   },
   {
     id: "osmangazi-aile",
@@ -106,7 +145,7 @@ export const apartments: Apartment[] = [
     summary:
       "Aile ve uzun kalış için iki yatak odalı eşyalı düzen. Haftalık ve aylık planlarda öne çıkar.",
     stays: ["haftalik", "aylik"],
-    images: [photo.livingScandi, photo.bedroomWhite, photo.kitchen],
+    images: [photo.oturma1, photo.yatakKoltuk, photo.banyo],
   },
   {
     id: "carsi-loft",
@@ -118,7 +157,7 @@ export const apartments: Apartment[] = [
     summary:
       "Çarşı çevresinde, yeme içme ve ulaşımın yakın olduğu 1+1. Günlük ve haftalık iş planlarına uygundur.",
     stays: ["gunluk", "saatlik", "haftalik"],
-    images: [photo.livingCozy, photo.bedroomSoft],
+    images: [photo.oturma3, photo.genel4],
   },
   {
     id: "panorama-oda",
@@ -130,7 +169,7 @@ export const apartments: Apartment[] = [
     summary:
       "Kısa süreli dinlenme için sade stüdyo. Saatlik ve günlük müsaitlik için bizi arayın.",
     stays: ["saatlik", "gunluk"],
-    images: [photo.bedroomHotel, photo.livingBright],
+    images: [photo.genel3, photo.oturma2],
   },
 ];
 

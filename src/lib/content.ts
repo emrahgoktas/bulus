@@ -64,38 +64,60 @@ const stayLinks = {
   },
 } as const;
 
+/** Default crop bias for vertical room photos in landscape cards */
+const roomPos = "center 28%";
+const bathPos = "center 35%";
+
 const hero = {
-  bright: {
-    src: "/images/living-bright.jpg",
-    alt: "Bursa apart için aydınlık ve eşyalı bir salon",
+  genel1: {
+    src: "/images/oda-marmara-genel-1.jpg",
+    alt: "Buluş Apart marmara desenli gergi tavanlı geniş oda; sarı ve bej koltuklar ile yatak",
+    position: roomPos,
   },
-  modern: {
-    src: "/images/living-modern.jpg",
-    alt: "Günlük kiralık apartta modern oturma alanı",
+  genel2: {
+    src: "/images/oda-marmara-genel-2.jpg",
+    alt: "Bursa apart günlük konaklama için eşyalı oda; ebru tavan ve oturma alanı",
+    position: roomPos,
   },
-  cozy: {
-    src: "/images/living-cozy.jpg",
-    alt: "Aylık konaklamaya uygun sıcak tonlarda apart salonu",
+  genel3: {
+    src: "/images/oda-marmara-genel-3.jpg",
+    alt: "Osmangazi merkezde eşyalı apart oda; yuvarlak sehpa ve gergi tavan",
+    position: roomPos,
   },
-  scandi: {
-    src: "/images/living-scandi.jpg",
-    alt: "Haftalık kalış için sade ve ferah apart salonu",
+  oturma1: {
+    src: "/images/oda-marmara-oturma-1.jpg",
+    alt: "Haftalık kalış için eşyalı oturma alanı; koltuklar ve marmara tavan",
+    position: roomPos,
   },
-  soft: {
-    src: "/images/bedroom-soft.jpg",
-    alt: "Saatlik ve günlük konaklama için düzenli yatak odası",
+  oturma3: {
+    src: "/images/oda-marmara-oturma-3.jpg",
+    alt: "Aylık konaklamaya uygun sıcak tonlarda apart oturma köşesi",
+    position: roomPos,
   },
-  white: {
-    src: "/images/bedroom-white.jpg",
-    alt: "Temiz çarşaflı apart yatak odası",
+  oturmaTv: {
+    src: "/images/oda-marmara-oturma-tv.jpg",
+    alt: "Bej koltuk ve TV duvarı ile ferah apart oturma alanı",
+    position: roomPos,
   },
-  hotel: {
-    src: "/images/bedroom-hotel.jpg",
-    alt: "Kontrol edilmiş, kullanıma hazır apart yatağı",
+  yatak: {
+    src: "/images/oda-marmara-yatak.jpg",
+    alt: "Temiz çarşaflı apart yatak alanı; pencere ve marmara gergi tavan",
+    position: roomPos,
   },
-  kitchen: {
-    src: "/images/kitchen.jpg",
-    alt: "Eşyalı apartta temel mutfak alanı",
+  yatakOn: {
+    src: "/images/oda-marmara-yatak-on.jpg",
+    alt: "Kontrol edilmiş, kullanıma hazır apart yatağı ve sarı koltuk",
+    position: roomPos,
+  },
+  gokkusagi: {
+    src: "/images/oda-gokkusagi.jpg",
+    alt: "Saatlik ve günlük konaklama için gökkuşağı tavanlı stüdyo oda",
+    position: roomPos,
+  },
+  banyo: {
+    src: "/images/banyo.jpg",
+    alt: "Cam kabinli duş ve lavabolu modern apart banyo",
+    position: bathPos,
   },
 } as const;
 
@@ -109,8 +131,8 @@ export const gunlukPage: LandingPage = {
   h1: "Bursa apart günlük, Bursa apart Osmangazi günlük ve Bursa apart Altıparmak günlük",
   subtitle:
     "Bir gece veya birkaç gün için temiz, eşyalı daire. Aynı gün giriş sorun, fiyatı telefonda netleştirelim.",
-  hero: hero.modern,
-  gallery: [hero.modern, hero.white, hero.kitchen],
+  hero: hero.genel2,
+  gallery: [hero.genel2, hero.yatakOn, hero.banyo],
   introTitle: "Kısa şehir planı için günlük apart",
   paragraphs: [
     "Bursa apart günlük konaklama, şehre kısa süreli gelenler içindir. Bursa apart Osmangazi günlük ve Bursa apart Altıparmak günlük arayan misafirler Heykel, Setbaşı ve çarşıya yakın, temiz ve eşyalı bir dairede kalır.",
@@ -165,8 +187,8 @@ export const saatlikPage: LandingPage = {
   h1: "Bursa apart saatlik, Bursa apart Osmangazi saatlik ve Bursa apart Altıparmak saatlik",
   subtitle:
     "İki randevu arası veya yol molası için temiz daire. Bütün gece ayırmadan, net fiyatla giriş yapın.",
-  hero: hero.soft,
-  gallery: [hero.soft, hero.hotel, hero.bright],
+  hero: hero.gokkusagi,
+  gallery: [hero.gokkusagi, hero.yatak, hero.genel1],
   introTitle: "Kısa süre için saatlik apart",
   paragraphs: [
     "Bursa apart saatlik konaklama, günübirlik planı olanlar içindir. Bursa apart Osmangazi saatlik ve Bursa apart Altıparmak saatlik ihtiyaçta bütün gece tutmadan, merkezi ve temiz bir daire kullanılır.",
@@ -221,8 +243,8 @@ export const haftalikPage: LandingPage = {
   h1: "Bursa apart haftalık, Bursa apart Osmangazi haftalık ve Bursa apart Altıparmak haftalık",
   subtitle:
     "Proje, tedavi veya aile ziyareti için birkaç gün aynı evde kalın. Her gece otel değiştirmek zorunda değilsiniz.",
-  hero: hero.scandi,
-  gallery: [hero.scandi, hero.kitchen, hero.white],
+  hero: hero.oturma1,
+  gallery: [hero.oturma1, hero.banyo, hero.yatak],
   introTitle: "Bir haftayı ev düzeninde geçirin",
   paragraphs: [
     "Bursa apart haftalık kiralama, birkaç gün ile iki hafta arasında kalanlar içindir. Bursa apart Osmangazi haftalık ve Bursa apart Altıparmak haftalık seçeneklerde mutfak, ücretsiz Wi-Fi ve eşya hazırdır.",
@@ -277,8 +299,8 @@ export const aylikPage: LandingPage = {
   h1: "Bursa apart aylık, Bursa apart Osmangazi aylık ve Bursa apart Altıparmak aylık",
   subtitle:
     "İş ataması, üniversite veya ev bakma sürecinde eşyalı daire. Eşya taşımadan, merkezde bir ay ve üzeri kalın.",
-  hero: hero.cozy,
-  gallery: [hero.cozy, hero.kitchen, hero.scandi],
+  hero: hero.oturma3,
+  gallery: [hero.oturma3, hero.banyo, hero.oturmaTv],
   introTitle: "Aylık eşyalı apart, taşınmadan yaşayın",
   paragraphs: [
     "Bursa apart aylık kiralık daire, eşya taşımadan merkezde yaşamak isteyenler içindir. Bursa apart Osmangazi aylık ve Bursa apart Altıparmak aylık planlarda yatak, mutfak ve Wi-Fi hazırdır.",
@@ -333,8 +355,8 @@ export const osmangaziPage: LandingPage = {
   h1: "Bursa Apart Osmangazi: Günlükten Aylığa",
   subtitle:
     "Bursa'nın merkez ilçesinde, işinize ve ulaşımınıza yakın eşyalı daire. Süreyi siz söyleyin, daireyi birlikte seçelim.",
-  hero: hero.modern,
-  gallery: [hero.modern, hero.bright, hero.kitchen],
+  hero: hero.genel3,
+  gallery: [hero.genel3, hero.genel1, hero.banyo],
   introTitle: "Bursa apart Osmangazi merkezde",
   paragraphs: [
     "Osmangazi, Bursa'nın merkez ilçesidir. Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık arayan misafirler için Altıparmak, Heykel ve Setbaşı çevresinde eşyalı daire hazırlarız.",
@@ -396,8 +418,8 @@ export const altiparmakPage: LandingPage = {
   h1: "Bursa Apart Altıparmak Günlük Daire",
   subtitle:
     "Bursa'nın bilinen merkez aksında, çarşıya ve ulaşımına yakın eşyalı daire. Kısa sürede de, haftalık planda da sorulabilir.",
-  hero: hero.bright,
-  gallery: [hero.bright, hero.soft, hero.hotel],
+  hero: hero.genel1,
+  gallery: [hero.genel1, hero.yatak, hero.yatakOn],
   introTitle: "Bursa apart Altıparmak konumunda",
   paragraphs: [
     "Altıparmak, Osmangazi'nin hareketli merkez aksıdır. Bursa apart Altıparmak günlük ve Bursa apart Altıparmak saatlik talep, çarşıya ve duraklara yürümek isteyenler içindir.",
@@ -459,8 +481,8 @@ export const homePage = {
   h1: "Bursa Apart: Günlük, Saatlik, Haftalık ve Aylık Daire",
   subtitle:
     "Osmangazi ve Altıparmak'ta temiz, eşyalı, merkezi konaklama. Müsaitlik ve fiyat için telefon veya WhatsApp yeterli.",
-  hero: hero.bright,
-  gallery: [hero.bright, hero.modern, hero.white],
+  hero: hero.genel1,
+  gallery: [hero.genel1, hero.genel2, hero.yatak],
   faqs: [
     {
       question: "Rezervasyon nasıl yapılıyor?",
