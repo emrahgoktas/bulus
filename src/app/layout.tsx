@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${sans.className} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white pb-[calc(5.75rem+env(safe-area-inset-bottom))] text-ink md:pb-0">
+      <body className="flex min-h-full flex-col bg-white text-ink">
         <JsonLd data={lodgingJsonLd()} />
         <a
           href="#icerik"

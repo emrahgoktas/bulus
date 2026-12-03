@@ -12,6 +12,10 @@
   --color-surface: #f7f7f7;
 }
 
+:root {
+  --dg-banner-height: 0px;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
@@ -26,6 +30,14 @@ html {
 body {
   background: #ffffff;
   color: #222222;
+  /* Sticky CTA (~5.75rem) + DubixGuard consent banner height on mobile. */
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom) + var(--dg-banner-height, 0px));
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
 }
 
 ::selection {
