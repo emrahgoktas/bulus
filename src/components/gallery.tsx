@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
 import { CloseIcon } from "@/components/icons";
 import type { Photo } from "@/lib/apartments";
+
+/** Same ceiling as MobileCtaBar; portal mounts later on body so lightbox stacks above it. */
+const LIGHTBOX_Z_INDEX = 2147483647;
 
 export function Gallery({
   images,
@@ -20,6 +23,8 @@ export function Gallery({
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
   const titleId = useId();
   const cover = images[0];
   const current = images[index] ?? cover;
@@ -50,6 +55,38 @@ export function Gallery({
 
   if (!cover || !current) return null;
 
+  const goPrev = () => {
+    setIndex((value) => (value - 1 + images.length) % images.length);
+  };
+
+  const goNext = () => {
+    setIndex((value) => (value + 1) % images.length);
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    touchStartX.current = touch.clientX;
+    touchStartY.current = touch.clientY;
+  };
+
+  const onTouchEnd = (event: TouchEvent) => {
+    if (touchStartX.current == null || touchStartY.current == null) return;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+
+    const dx = touch.clientX - touchStartX.current;
+    const dy = touch.clientY - touchStartY.current;
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    if (images.length < 2) return;
+    // Horizontal swipe only; ignore mostly-vertical gestures
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  };
+
   return (
     <>
       <button
@@ -76,12 +113,13 @@ export function Gallery({
       {open
         ? createPortal(
             <div
-              className="fixed inset-0 z-[70] flex flex-col bg-ink/95 text-white"
+              className="fixed inset-0 flex h-dvh w-screen flex-col bg-black text-white"
+              style={{ zIndex: LIGHTBOX_Z_INDEX }}
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
             >
-              <div className="flex items-center justify-between gap-3 px-4 py-3">
+              <div className="relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 py-3">
                 <p id={titleId} className="text-sm font-semibold">
                   {index + 1} / {images.length}
                 </p>
@@ -95,10 +133,28 @@ export function Gallery({
                   <CloseIcon />
                 </button>
               </div>
-              <div className="relative flex flex-1 items-center justify-center px-4">
-                <button type="button" className="absolute inset-0" aria-label="Galeriyi kapat" onClick={() => setOpen(false)} />
-                <div className="relative z-10 aspect-[3/2] w-full max-w-4xl">
-                  <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
+              <div
+                className="relative flex min-h-0 w-full flex-1 items-center justify-center"
+                onTouchStart={onTouchStart}
+                onTouchEnd={onTouchEnd}
+              >
+                <button
+                  type="button"
+                  className="absolute inset-0 z-0"
+                  aria-label="Galeriyi kapat"
+                  onClick={() => setOpen(false)}
+                />
+                {/* pointer-events-none: taps pass through to backdrop close; arrows/thumbs stay above */}
+                <div className="pointer-events-none relative z-10 h-full w-full">
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    fill
+                    sizes="100vw"
+                    quality={90}
+                    priority
+                    className="object-contain"
+                  />
                 </div>
                 {images.length > 1 ? (
                   <>
@@ -106,7 +162,7 @@ export function Gallery({
                       type="button"
                       className="absolute top-1/2 left-3 z-20 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-lg font-bold text-ink"
                       aria-label="Önceki fotoğraf"
-                      onClick={() => setIndex((value) => (value - 1 + images.length) % images.length)}
+                      onClick={goPrev}
                     >
                       ‹
                     </button>
@@ -114,14 +170,14 @@ export function Gallery({
                       type="button"
                       className="absolute top-1/2 right-3 z-20 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-lg font-bold text-ink"
                       aria-label="Sonraki fotoğraf"
-                      onClick={() => setIndex((value) => (value + 1) % images.length)}
+                      onClick={goNext}
                     >
                       ›
                     </button>
                   </>
                 ) : null}
               </div>
-              <div className="flex gap-2 overflow-x-auto px-4 py-4">
+              <div className="relative z-20 flex shrink-0 gap-2 overflow-x-auto px-4 py-4">
                 {images.map((image, imageIndex) => (
                   <button
                     key={image.src}
