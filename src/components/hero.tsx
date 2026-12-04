@@ -20,12 +20,12 @@ export function Hero({
   return (
     <section className="bg-white">
       {/*
-        Mobile: intro → gallery → phone info (mid CTAs hidden; header + MobileCtaBar remain).
-        Desktop: left column intro+CTAs+info, right column gallery (unchanged).
+        Desktop (md+): same 2-column grid as before — left intro+CTAs+info, right gallery.
+        Mobile only: mid CTAs hidden; gallery ordered between intro and phone info line.
       */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:grid md:grid-cols-2 md:items-center md:gap-10 md:py-10">
-        <div className="contents md:flex md:flex-col">
-          <div className="order-1 md:order-none">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 py-6 md:grid-cols-2 md:gap-10 md:py-10">
+        <div className="contents md:block">
+          <div className="order-1 md:contents">
             <p className="text-xs font-semibold tracking-wide text-muted">{site.host}</p>
             {breadcrumb ? (
               <div className="mt-3">
@@ -38,13 +38,13 @@ export function Hero({
             <p className="mt-4 text-base leading-7 text-muted md:text-lg">{subtitle}</p>
           </div>
 
-          <div className="order-3 md:order-none md:mt-6">
-            {/* Sticky bar covers mobile CTAs; keep these for desktop only */}
-            <div className="mt-2 hidden flex-col gap-3 sm:flex-row md:mt-0 md:flex">
+          <div className="order-3 md:order-none">
+            {/* Hide mid-page CTAs on mobile only; desktop markup/spacing matches prior layout */}
+            <div className="mt-6 hidden flex-col gap-3 sm:flex-row md:flex">
               <PhoneLink className="w-full sm:w-auto" />
               <WhatsAppLink pageName={pageName} className="w-full sm:w-auto" />
             </div>
-            <p className="mt-4 text-sm leading-6 text-muted md:mt-4">
+            <p className="mt-4 text-sm leading-6 text-muted">
               <PhoneTextLink className="font-bold text-ink underline underline-offset-4">
                 {site.phoneDisplay}
               </PhoneTextLink>
