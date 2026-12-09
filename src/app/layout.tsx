@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { Analytics } from "@/components/analytics";
 import { DubixGuard } from "@/components/dubixguard";
+import { Ja4Inject } from "@/components/ja4-inject";
 import { Footer } from "@/components/footer";
 import { Header, HeaderFallback } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<MobileCtaFallback />}>
           <MobileCtaBar />
         </Suspense>
+        <Ja4Inject />
         <Analytics />
         <RegisterServiceWorker />
         <DubixGuard />

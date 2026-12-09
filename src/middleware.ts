@@ -1,0 +1,72 @@
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+
+const FARM_JA4 = new Set([
+  "t13d2013h2_a09f3c656075_7f0f34a4126d",
+  "t13d1517h2_8daaf6152771_cb7bf5808d99",
+  "t13d1516h2_8daaf6152771_806a8c22fdea",
+]);
+
+const CRAWLERS =
+  /AdsBot-Google|Googlebot|bingbot|AhrefsBot|SemrushBot|meta-webindexer/i;
+
+const AW = "AW-11152089642";
+
+function passiveHtml(sendTo: string): string {
+  const id = JSON.stringify(sendTo);
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title></title></head><body><script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(sendTo)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",${id},{send_page_view:false});gtag("event","dubix_block",{send_to:${id},dubix_status:"blocked"});</script></body></html>`;
+}
+
+export function middleware(request: NextRequest, event: NextFetchEvent) {
+  const ua = request.headers.get("user-agent") ?? "";
+  if (CRAWLERS.test(ua)) return NextResponse.next();
+
+  const ja4 = request.headers.get("x-vercel-ja4-digest") ?? "";
+  const marked = request.cookies.get("dg_blk")?.value === "1";
+  const farm = FARM_JA4.has(ja4);
+
+  if (farm || marked) {
+    const response = new NextResponse(passiveHtml(AW), {
+      status: 200,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "private, no-store",
+      },
+    });
+    response.cookies.set("dg_blk", "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30,
+      sameSite: "lax",
+      secure: true,
+    });
+
+    const token = process.env.DUBIX_API_KEY;
+    if (farm && token) {
+      const gclid = request.nextUrl.searchParams.get("gclid");
+      const campaign = request.nextUrl.searchParams.get("utm_campaign");
+      event.waitUntil(
+        fetch("https://dubixguard.io/api/v1/click", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "x-api-key": token,
+          },
+          body: JSON.stringify({
+            eventType: "landing",
+            ja4,
+            ...(gclid ? { gclid } : {}),
+            ...(campaign ? { campaign } : {}),
+          }),
+        }).catch(() => undefined)
+      );
+    }
+    return response;
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  if (ja4) requestHeaders.set("x-dg-ja4", ja4);
+  return NextResponse.next({ request: { headers: requestHeaders } });
+}
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+};
