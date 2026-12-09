@@ -64,7 +64,16 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
 
   const requestHeaders = new Headers(request.headers);
   if (ja4) requestHeaders.set("x-dg-ja4", ja4);
-  return NextResponse.next({ request: { headers: requestHeaders } });
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  if (ja4) {
+    response.cookies.set("dg_ja4", ja4, {
+      path: "/",
+      maxAge: 60 * 10,
+      sameSite: "lax",
+      secure: true,
+    });
+  }
+  return response;
 }
 
 export const config = {

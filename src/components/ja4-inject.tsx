@@ -1,15 +1,10 @@
-import { headers } from "next/headers";
-
-/** Vercel kenarının ilettiği JA4. Snippet bunu tıklama kaydına yazar. */
-export async function Ja4Inject() {
-  const headerList = await headers();
-  const ja4 = headerList.get("x-dg-ja4") ?? "";
-  if (!/^t1[23][a-z0-9_]{8,80}$/i.test(ja4)) return null;
-
+/** Kenarın yazdığı dg_ja4 çerezini snippet görmeden önce window.__DG_JA4 yapar. */
+export function Ja4Inject() {
   return (
     <script
       dangerouslySetInnerHTML={{
-        __html: `window.__DG_JA4=${JSON.stringify(ja4)};`,
+        __html:
+          "(function(){var m=document.cookie.match(/(?:^|; )dg_ja4=([^;]*)/);if(!m)return;var v=decodeURIComponent(m[1]);if(/^t1[23][a-z0-9_]{8,80}$/i.test(v))window.__DG_JA4=v;})();",
       }}
     />
   );
