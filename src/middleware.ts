@@ -21,22 +21,15 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   if (CRAWLERS.test(ua)) return NextResponse.next();
 
   const ja4 = request.headers.get("x-vercel-ja4-digest") ?? "";
-  const marked = request.cookies.get("dg_blk")?.value === "1";
   const farm = FARM_JA4.has(ja4);
 
-  if (farm || marked) {
+  if (farm) {
     const response = new NextResponse(passiveHtml(AW), {
       status: 200,
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "private, no-store",
       },
-    });
-    response.cookies.set("dg_blk", "1", {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 30,
-      sameSite: "lax",
-      secure: true,
     });
 
     const token = process.env.DUBIX_API_KEY;
@@ -65,6 +58,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   const requestHeaders = new Headers(request.headers);
   if (ja4) requestHeaders.set("x-dg-ja4", ja4);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.cookies.set("dg_blk", "", { path: "/", maxAge: 0 });
   if (ja4) {
     response.cookies.set("dg_ja4", ja4, {
       path: "/",
