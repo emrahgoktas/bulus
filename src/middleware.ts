@@ -21,7 +21,10 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   if (CRAWLERS.test(ua)) return NextResponse.next();
 
   const ja4 = request.headers.get("x-vercel-ja4-digest") ?? "";
-  const farm = FARM_JA4.has(ja4);
+  // Boş sayfa varsayılan KAPALI. JA4 tarayıcı ailesini tanımlar, cihazı değil:
+  // bu listeler gerçek iPhone Safari ve güncel Chrome ziyaretçilerini de yakalıyordu.
+  // Tekrar açmak için Vercel env: DG_FARM_BLOCK=1
+  const farm = process.env.DG_FARM_BLOCK === "1" && FARM_JA4.has(ja4);
 
   if (farm) {
     const response = new NextResponse(passiveHtml(AW), {
