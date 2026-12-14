@@ -1,4 +1,5 @@
 import type { Photo } from "@/lib/apartments";
+import { jakuziPages } from "@/lib/jakuzi-pages";
 
 export type FaqItem = {
   question: string;
@@ -564,6 +565,7 @@ export const indexableRoutes: {
   path: string;
   priority: number;
   changeFrequency: "weekly" | "monthly";
+  lastModified?: string;
 }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: gunlukPage.path, priority: 0.9, changeFrequency: "weekly" },
@@ -572,6 +574,12 @@ export const indexableRoutes: {
   { path: aylikPage.path, priority: 0.9, changeFrequency: "weekly" },
   { path: osmangaziPage.path, priority: 0.8, changeFrequency: "weekly" },
   { path: altiparmakPage.path, priority: 0.8, changeFrequency: "weekly" },
+  ...jakuziPages.map((page) => ({
+    path: page.path,
+    priority: 0.8,
+    changeFrequency: "weekly" as const,
+    lastModified: "2026-12-14",
+  })),
   { path: contactPage.path, priority: 0.7, changeFrequency: "monthly" },
   { path: "/hakkimizda", priority: 0.5, changeFrequency: "monthly" },
   { path: "/kvkk", priority: 0.4, changeFrequency: "monthly" },
