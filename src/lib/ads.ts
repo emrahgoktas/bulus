@@ -8,6 +8,10 @@ const DEFAULT_LABEL_WHATSAPP = "DE0XCKfzv5kdEKrE3cUp";
 const ADS_ID_RE = /^AW-\d+$/;
 const LABEL_RE = /^[A-Za-z0-9_-]+$/;
 
+/** GA4 property 377785649. phone_click and whatsapp_click are key events. */
+const GA4_MEASUREMENT_ID = "G-B76BW9MBNN";
+const GA4_ID_RE = /^G-[A-Z0-9]+$/;
+
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -51,6 +55,40 @@ export function getAdsSendTo(kind: AdsConversionKind) {
   const label = getAdsLabel(kind);
   if (!adsId || !label) return null;
   return `${adsId}/${label}`;
+}
+
+export function getGa4MeasurementId() {
+  return GA4_MEASUREMENT_ID.match(GA4_ID_RE)?.[0] ?? null;
+}
+
+function linkLocation(link: Element | undefined) {
+  if (!link) return "content";
+  if (link.closest("#pr-mobile-sticky")) return "mobile_bar";
+  if (link.closest("header")) return "header";
+  if (link.closest("footer")) return "footer";
+
+  const section = link.closest("section");
+  if (!section) return "content";
+  if (section.id) {
+    const card = link.closest("article")?.querySelector("h3")?.textContent?.replace(/\s+/g, " ").trim();
+    return (card ? `${section.id}:${card}` : section.id).slice(0, 100);
+  }
+  if (section.querySelector("h1")) return "hero";
+  return "section";
+}
+
+/** GA4 key event for the same contact click. Does not navigate or touch Ads. */
+export function trackGa4ContactClick(kind: AdsConversionKind, link?: Element) {
+  const measurementId = getGa4MeasurementId();
+  if (!measurementId || typeof window === "undefined" || typeof window.gtag !== "function") return;
+
+  // page_path is a gtag control that rewrites the hit URL, so the path goes out as link_path.
+  window.gtag("event", kind === "phone" ? "phone_click" : "whatsapp_click", {
+    send_to: measurementId,
+    link_location: linkLocation(link),
+    link_path: window.location.pathname,
+    transport_type: "beacon",
+  });
 }
 
 /**

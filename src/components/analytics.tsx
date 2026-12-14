@@ -1,8 +1,9 @@
 import Script from "next/script";
-import { getGoogleAdsId } from "@/lib/ads";
+import { getGa4MeasurementId, getGoogleAdsId } from "@/lib/ads";
 
 export function Analytics() {
   const googleAdsId = getGoogleAdsId();
+  const ga4Id = getGa4MeasurementId();
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.match(/^[a-z0-9]+$/i)?.[0];
   const hotjarId = process.env.NEXT_PUBLIC_HOTJAR_ID?.match(/^\d+$/)?.[0];
 
@@ -15,7 +16,7 @@ export function Analytics() {
             strategy="afterInteractive"
           />
           <Script id="google-ads-gtag" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${googleAdsId}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${googleAdsId}');${ga4Id ? `gtag('config','${ga4Id}',{send_page_view:false});` : ""}`}
           </Script>
         </>
       ) : null}

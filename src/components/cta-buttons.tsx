@@ -2,7 +2,7 @@
 
 import type { MouseEvent, ReactNode } from "react";
 import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
-import { trackAdsConversion } from "@/lib/ads";
+import { trackAdsConversion, trackGa4ContactClick } from "@/lib/ads";
 import { phoneHref, site, whatsappHref } from "@/lib/site";
 
 type Size = "sm" | "md" | "lg";
@@ -18,10 +18,12 @@ const base =
 
 export function onPhoneConversionClick(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
+  trackGa4ContactClick("phone", event.currentTarget);
   trackAdsConversion("phone", event.currentTarget.href);
 }
 
-export function onWhatsAppConversionClick() {
+export function onWhatsAppConversionClick(event: MouseEvent<HTMLAnchorElement>) {
+  trackGa4ContactClick("whatsapp", event.currentTarget);
   trackAdsConversion("whatsapp");
 }
 
