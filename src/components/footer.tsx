@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PhoneTextLink, WhatsAppTextLink } from "@/components/cta-buttons";
 import { Logo } from "@/components/logo";
 import { MapEmbed } from "@/components/map-section";
+import { jakuziFooterLinks } from "@/lib/jakuzi-pages";
 import { legalLinks } from "@/lib/legal";
 import { districtLinks, formattedAddress, navItems, site } from "@/lib/site";
 
@@ -68,6 +69,18 @@ export function Footer() {
             <li>7/24</li>
           </ul>
         </div>
+      </div>
+      <div className="mx-auto w-full max-w-6xl px-4 pb-2">
+        <p className="text-sm font-bold text-ink">Jakuzili daire</p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          {jakuziFooterLinks.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="text-sm text-muted hover:text-ink">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="mx-auto w-full max-w-6xl px-4 pb-10">
         <MapEmbed />
