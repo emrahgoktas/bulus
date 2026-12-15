@@ -48,6 +48,15 @@ export function LandingView({ page }: { page: LandingPage }) {
           </ul>
         </div>
       </Section>
+      {page.extraSections?.map((section) => (
+        <Section key={section.title} title={section.title}>
+          <div className="space-y-4 text-base leading-7 text-ink">
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </Section>
+      ))}
       <Section
         id="daireler"
         tone="surface"

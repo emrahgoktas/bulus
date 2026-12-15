@@ -42,6 +42,7 @@ export const navItems = [
 export const districtLinks = [
   { href: "/osmangazi", label: "Osmangazi" },
   { href: "/altiparmak", label: "Altıparmak" },
+  { href: "/heykel-apart", label: "Heykel" },
 ] as const;
 
 const pageNames: Record<string, string> = {
@@ -53,6 +54,7 @@ const pageNames: Record<string, string> = {
   "/iletisim": "iletişim",
   "/osmangazi": "Osmangazi apart",
   "/altiparmak": "Altıparmak apart",
+  "/heykel-apart": "Bursa Heykel Apart",
   "/jakuzili-apart": "Jakuzili apart",
   "/jakuzili-apart-osmangazi": "Jakuzili apart Osmangazi",
   "/bursa-gunluk-jakuzili-kiralik-daire": "Günlük jakuzili daire",
