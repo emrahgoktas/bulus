@@ -24,6 +24,7 @@ export type LandingPage = {
   gallery: Photo[];
   introTitle: string;
   paragraphs: string[];
+  extraSections?: { title: string; paragraphs: string[] }[];
   highlights: { title: string; text: string }[];
   apartmentIds: string[];
   faqs: FaqItem[];
@@ -62,6 +63,11 @@ const stayLinks = {
     href: "/altiparmak",
     title: "Altıparmak",
     text: "Çarşı ve ulaşım aksına yakın konaklama.",
+  },
+  heykel: {
+    href: "/heykel-apart",
+    title: "Heykel",
+    text: "Osmangazi merkezde, Heykel çevresine yakın eşyalı daire.",
   },
 } as const;
 
@@ -126,18 +132,18 @@ export const gunlukPage: LandingPage = {
   path: "/bursa-apart-gunluk",
   navLabel: "Günlük",
   whatsappLabel: "Bursa Apart Günlük",
-  title: "Bursa Apart Günlük | Temiz Daireler | bursaapartbulus.com",
+  title: "Bursa Günlük Kiralık Daire ve Apart | Buluş Apart",
   description:
-    "Bursa apart günlük kiralık daire. Osmangazi ve Altıparmak'ta temiz, eşyalı, merkezi konaklama. 7/24 telefon ve WhatsApp. bursaapartbulus.com",
-  h1: "Bursa apart günlük, Bursa apart Osmangazi günlük ve Bursa apart Altıparmak günlük",
+    "Bursa günlük kiralık daire: Osmangazi ve Altıparmak'ta temiz, eşyalı apart. Heykel ve Setbaşı yakını, 7/24 telefon ve WhatsApp, net fiyat telefonda.",
+  h1: "Bursa günlük kiralık daire ve günlük apart: Osmangazi ve Altıparmak",
   subtitle:
-    "Bir gece veya birkaç gün için temiz, eşyalı daire. Aynı gün giriş sorun, fiyatı telefonda netleştirelim.",
+    "Bir gece veya birkaç gün için temiz, eşyalı günlük kiralık daire. Aynı gün giriş sorun, net fiyatı telefonda söyleyelim.",
   hero: hero.genel2,
   gallery: [hero.genel2, hero.yatakOn, hero.banyo],
-  introTitle: "Kısa şehir planı için günlük apart",
+  introTitle: "Kısa şehir planı için günlük kiralık daire",
   paragraphs: [
-    "Bursa apart günlük konaklama, şehre kısa süreli gelenler içindir. Bursa apart Osmangazi günlük ve Bursa apart Altıparmak günlük arayan misafirler Heykel, Setbaşı ve çarşıya yakın, temiz ve eşyalı bir dairede kalır.",
-    "İş görüşmesi, hastane randevusu veya aile ziyaretinde mutfaklı daire, otel odasına göre daha rahat eder. Müsait daireyi kişi sayınıza göre telefonda ayırırız.",
+    "Bursa günlük kiralık daire arayanlar için Buluş Apart, Osmangazi ve Altıparmak'ta eşyalı apart daireler sunar. Günlük kiralık Bursa konaklaması, şehre kısa süreli gelenler içindir: Heykel, Setbaşı ve çarşıya yakın, temiz ve eşyalı bir dairede kalırsınız.",
+    "İş görüşmesi, hastane randevusu veya aile ziyaretinde mutfaklı günlük kiralık daire, otel odasına göre daha rahat eder. Günlük kiralık ev arayanlar da aynı daireleri sorabilir. Müsait daireyi kişi sayınıza göre telefonda ayırırız.",
     "Online ödeme ve site üzerinden rezervasyon yok. Fiyat, süre ve daire tipine göre değişir; net rakamı aradığınızda söyleriz. Giriş saati doluluğa bağlıdır, aynı gün için de sorabilirsiniz.",
   ],
   highlights: [
@@ -148,7 +154,7 @@ export const gunlukPage: LandingPage = {
   apartmentIds: ["altiparmak-suit", "heykel-studio", "setbasi-daire", "carsi-loft", "panorama-oda"],
   faqs: [
     {
-      question: "Bursa apart günlük fiyatı nasıl belirlenir?",
+      question: "Bursa günlük kiralık daire fiyatı nasıl belirlenir?",
       answer:
         "Fiyat gece sayısı, kişi adedi ve daire tipine göre değişir. Sitede sabit bir liste tutmuyoruz; güncel fiyatı telefon veya WhatsApp ile söylüyoruz.",
     },
@@ -172,8 +178,13 @@ export const gunlukPage: LandingPage = {
       answer:
         "Saatlik plan birkaç saatlik dinlenme içindir. Geceyi geçirecekseniz günlük tarife daha doğru olur. Emin değilseniz saatinizi söyleyin, biz uygun olanı önerelim.",
     },
+    {
+      question: "Günlük kiralık daire ile otel odası arasındaki fark nedir?",
+      answer:
+        "Günlük kiralık dairede yatak, oturma alanı, temel mutfak eşyası ve banyo birlikte gelir; ücretsiz Wi-Fi standarttır. Hangi dairede ne olduğunu fotoğrafla gösteririz.",
+    },
   ],
-  finalTitle: "Günlük daire için müsaitliği sorun",
+  finalTitle: "Günlük kiralık daire için müsaitliği sorun",
   finalText: "Tarihinizi ve kişi sayınızı yazın. Size boş daireyi ve net fiyatı dönelim.",
   related: [stayLinks.saatlik, stayLinks.haftalik, stayLinks.altiparmak],
 };
@@ -465,6 +476,103 @@ export const altiparmakPage: LandingPage = {
   related: [stayLinks.gunluk, stayLinks.saatlik, stayLinks.osmangazi],
 };
 
+export const heykelPage: LandingPage = {
+  path: "/heykel-apart",
+  navLabel: "Heykel",
+  whatsappLabel: "Bursa Heykel Apart",
+  title: "Bursa Heykel Apart | Eşyalı Günlük Daire | Buluş Apart",
+  description:
+    "Bursa Heykel apart: Osmangazi merkezde, Heykel, Altıparmak ve Setbaşı yakınında temiz, eşyalı daireler. 7/24 telefon ve WhatsApp, net fiyat telefonda.",
+  h1: "Bursa Heykel Apart: Osmangazi Merkezde Eşyalı Daire",
+  subtitle:
+    "Heykel, Altıparmak ve Setbaşı çevresine yakın, temiz ve eşyalı daireler. Müsaitliği telefon veya WhatsApp'tan sorun, net fiyatı telefonda söyleyelim.",
+  hero: hero.genel3,
+  gallery: [hero.genel3, hero.yatakOn, hero.banyo],
+  introTitle: "Bursa Heykel apart arayanlar için Osmangazi merkezde konaklama",
+  paragraphs: [
+    "Bursa Heykel apart araması çoğu zaman aynı ihtiyaçtan gelir: şehrin merkezinde, Heykel çevresine yakın, temiz ve eşyalı bir daire. Buluş Apart, Osmangazi merkezde tam bu ihtiyaç için çalışır. Heykel, Altıparmak, Setbaşı ve Kent Meydanı çevresine yakın dairelerimizi günlük kalış için hazırlarız.",
+    "Heykel, Bursa merkezinin bilinen noktalarından biridir. Bu çevrede kalmak isteyen misafirler genellikle çarşıya, duraklara ve yeme içme yerlerine kolay ulaşmayı arar. Heykel apart seçerken tarihinizi ve kişi sayınızı yazmanız yeterlidir. O gün müsait olan dairenin konumunu ve güncel fotoğrafını WhatsApp'tan göndeririz.",
+    "Dairelerimiz eşyalıdır. Yatak, oturma alanı, temel mutfak eşyası ve banyo hazır bulunur; ücretsiz Wi-Fi standarttır. Daireyi teslim etmeden önce temiz olarak hazırlarız. Jakuzili daire isteyenler bunu baştan söylemelidir; jakuzili dairelerimiz için müsaitliği ayrıca soruyoruz.",
+    "Fiyatı sitede liste olarak yayımlamıyoruz. Süre, kişi sayısı ve daire tipi belli olunca net fiyatı telefonda söyleriz. Hattımız 7/24 açıktır; telefon veya WhatsApp ile gece de gündüz de ulaşabilirsiniz. Online ödeme ve site üzerinden rezervasyon yoktur, daire telefonda ayrılır.",
+    "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa'dır. Heykel çevresi, Altıparmak, Setbaşı ve Kent Meydanı için hangi dairenin müsait olduğunu aradığınızda birlikte seçeriz. Heykel Studio gibi Heykel adını taşıyan dairelerimizin müsaitliğini de sorabilirsiniz.",
+    "Kalış süresi kısa da olsa uzun da olsa aynı düzen geçerlidir: önce telefon veya WhatsApp ile müsaitlik, sonra net fiyat, ardından daire fotoğrafı ve giriş saati. Gece geç saatte yazarsanız da hat açıktır; aynı gün giriş için erken sormanız yer ayırtmayı kolaylaştırır.",
+  ],
+  highlights: [
+    {
+      title: "Heykel çevresine yakın",
+      text: "Osmangazi merkezde, Heykel, Altıparmak ve Setbaşı aksına yakın daireler.",
+    },
+    {
+      title: "Eşyalı ve temiz",
+      text: "Yatak, oturma alanı, temel mutfak ve ücretsiz Wi-Fi hazır; daire temiz teslim edilir.",
+    },
+    {
+      title: "7/24 telefon ve WhatsApp",
+      text: "Hat gece gündüz açık. Net fiyatı telefonda söyleriz.",
+    },
+  ],
+  apartmentIds: ["heykel-studio", "altiparmak-suit", "setbasi-daire", "panorama-oda"],
+  extraSections: [
+    {
+      title: "Heykel apart seçerken nelere bakılır?",
+      paragraphs: [
+        "Heykel çevresinde konaklarken dört şeye bakmanızı öneririz: konum, daire tipi, kalış süresi ve jakuzi tercihi. Konum için Heykel, Altıparmak, Setbaşı veya Kent Meydanı çevresinden hangisini istediğinizi yazın. Daire tipi için stüdyo, 1+1 ve 2+1 seçeneklerinden kişi sayınıza göre birini öneririz.",
+        "Kalış süresi günlük, saatlik, haftalık veya aylık olabilir. Süreyi söylediğinizde müsait daireyi ve net fiyatı birlikte iletiriz. Jakuzili daire istiyorsanız bunu ilk mesajda belirtin; müsaitlik ona göre kontrol edilir.",
+        "Heykel apart sayfasında fiyat listesi görmezsiniz çünkü fiyat süre ve daire tipine göre değişir. Bu yüzden her arama için güncel rakamı telefonda söylüyor, fotoğrafı ve giriş saatini aynı görüşmede netleştiriyoruz.",
+      ],
+    },
+    {
+      title: "Buluş Apart'ta rezervasyon nasıl ilerler?",
+      paragraphs: [
+        "Önce telefon veya WhatsApp'tan tarihinizi ve kişi sayınızı yazarsınız. Biz müsait daireyi ve güncel fotoğrafı göndeririz. Net fiyatı telefonda söyleriz. Giriş saatini netleştirir ve daireyi ayırırız. Girişte kimlik bilgisi alınır; giriş kurallarını daireyi ayırmadan önce kısaca anlatırız.",
+        "Hat 7/24 açık olduğu için gece geç saatte gelen misafirler de müsaitliği sorabilir. Heykel apart arayıp hangi çevrenin size daha rahat geleceğinden emin değilseniz, yazın; Altıparmak ve Setbaşı seçeneklerini de yanında gösterelim.",
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: "Bursa Heykel apart nerede?",
+      answer:
+        "Daireler Osmangazi merkezde, Heykel, Altıparmak ve Setbaşı çevresine yakındır. Hangi dairenin hangi sokakta olduğunu müsaitlik netleşince fotoğrafla birlikte söyleriz.",
+    },
+    {
+      question: "Heykel apart için fiyat nedir?",
+      answer:
+        "Sitede fiyat listesi yoktur. Gece sayısı, kişi sayısı ve daire tipi belli olunca net fiyatı telefonda söyleriz.",
+    },
+    {
+      question: "Aynı gün giriş yapabilir miyim?",
+      answer: "Daire boşsa aynı gün giriş sorulabilir. Giriş saatini aradığınızda netleştiririz.",
+    },
+    {
+      question: "Heykel apart dairelerinde neler var?",
+      answer:
+        "Yatak, oturma alanı, temel mutfak eşyası, banyo ve ücretsiz Wi-Fi standarttır. Hangi dairede ne olduğunu fotoğrafla gösteririz.",
+    },
+    {
+      question: "Jakuzili daire var mı?",
+      answer: "Jakuzili dairelerimiz var. Müsaitliği ve hangi dairede olduğunu aradığınızda söyleriz.",
+    },
+    {
+      question: "Rezervasyon nasıl yapılıyor?",
+      answer:
+        "Telefon veya WhatsApp ile. Online ödeme yok. Tarih, kişi sayısı ve süre netleşince daireyi ayırırız.",
+    },
+    {
+      question: "Heykel apart saatlik veya haftalık da kiralanır mı?",
+      answer: "Günlük, saatlik, haftalık ve aylık seçenekler vardır. Süreyi söyleyin, müsait daireyi iletelim.",
+    },
+    {
+      question: "Girişte kimlik gerekir mi?",
+      answer:
+        "Evet. Kısa süreli konaklamada kimlik bilgisi alınır. Giriş kurallarını daireyi ayırmadan önce kısaca anlatırız.",
+    },
+  ],
+  finalTitle: "Bursa Heykel apart için müsaitliği sorun",
+  finalText: "Tarihinizi ve kişi sayınızı yazın. Boş daireyi, güncel fotoğrafını ve net fiyatı dönelim.",
+  related: [stayLinks.gunluk, stayLinks.osmangazi, stayLinks.altiparmak],
+};
+
 export const landingPages = [
   gunlukPage,
   saatlikPage,
@@ -574,6 +682,7 @@ export const indexableRoutes: {
   { path: aylikPage.path, priority: 0.9, changeFrequency: "weekly" },
   { path: osmangaziPage.path, priority: 0.8, changeFrequency: "weekly" },
   { path: altiparmakPage.path, priority: 0.8, changeFrequency: "weekly" },
+  { path: heykelPage.path, priority: 0.8, changeFrequency: "weekly" },
   ...jakuziPages.map((page) => ({
     path: page.path,
     priority: 0.8,
