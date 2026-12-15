@@ -29,6 +29,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  verification: {
+    google: "010mEHgB7brHuOrrVW83W3tG_63JHcCkTTV41ipGLRQ",
+  },
   applicationName: site.name,
   title: {
     default: "Bursa Apart | Temiz Daireler | bursaapartbulus.com",
