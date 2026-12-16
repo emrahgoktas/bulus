@@ -52,9 +52,18 @@ export function buildArticleMetadata(post: {
   path: string;
   publishedAt: string;
   updatedAt?: string;
+  images?: { src: string; alt: string }[];
 }): Metadata {
   const url = absoluteUrl(post.path);
-  const image = socialImage();
+  const cover = post.images?.[0];
+  const image = cover
+    ? {
+        url: absoluteUrl(cover.src),
+        width: 960,
+        height: 1280,
+        alt: cover.alt,
+      }
+    : socialImage();
 
   return {
     title: { absolute: post.title },
@@ -201,6 +210,11 @@ export function landingJsonLd(page: LandingPage) {
 }
 
 export function articleJsonLd(post: BlogPost) {
+  const images =
+    post.images.length > 0
+      ? post.images.map((photo) => absoluteUrl(photo.src))
+      : [absoluteUrl("/opengraph-image")];
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -224,6 +238,6 @@ export function articleJsonLd(post: BlogPost) {
         url: absoluteUrl("/logo.png"),
       },
     },
-    image: [absoluteUrl("/opengraph-image")],
+    image: images,
   };
 }

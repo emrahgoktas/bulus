@@ -1,3 +1,4 @@
+import type { Photo } from "@/lib/apartments";
 import type { FaqItem } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -18,6 +19,7 @@ export type BlogPost = {
   excerpt: string;
   publishedAt: string;
   updatedAt: string;
+  images: Photo[];
   answerLead: string[];
   sections: BlogSection[];
   faqs: FaqItem[];
@@ -29,6 +31,8 @@ export type BlogPost = {
 export const BLOG_PUBLISHED_AT = "2026-12-17";
 
 const phone = site.phoneDisplay;
+const roomPos = "center 28%";
+const bathPos = "center 35%";
 
 export const blogPosts: BlogPost[] = [
   {
@@ -42,6 +46,28 @@ export const blogPosts: BlogPost[] = [
       "Bursa merkezde sakin bir apart, Tophane manzarası ve çarşı yürüyüşüyle özel bir gün planlamak isteyen çiftler için pratik rehber.",
     publishedAt: BLOG_PUBLISHED_AT,
     updatedAt: BLOG_PUBLISHED_AT,
+    images: [
+      {
+        src: "/images/oda-marmara-yatak-on.jpg",
+        alt: "Buluş Apart Bursa günlük apart yatak alanı; sevgiliyle sakin kalış için düzenli oda",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-oturma-3.jpg",
+        alt: "Osmangazi merkezde eşyalı Buluş Apart oturma köşesi; çiftler için sakin mola alanı",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-gokkusagi.jpg",
+        alt: "Buluş Apart gökkuşağı tavanlı stüdyo oda; Bursa Heykel ve Altıparmak yakını özel kalış",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-yatak.jpg",
+        alt: "Temiz çarşaflı Buluş Apart yatak odası; Bursa'da sevgiliyle yalnız kalınacak daire",
+        position: roomPos,
+      },
+    ],
     answerLead: [
       "Bursa'da sevgiliyle yalnız kalmak isteyenler için en pratik seçenek, Osmangazi merkezde temiz ve eşyalı bir apart dairedir; böylece hem şehir gezisini hem de sakin bir mola alanını aynı günde birleştirirsiniz.",
       "Heykel, Altıparmak, Tophane, Kozahan ve Kapalıçarşı çevresi romantik yürüyüş için uygundur; kalış için Demirtaşpaşa'daki Buluş Apart gibi merkezi bir daire tercih edilir.",
@@ -212,6 +238,28 @@ export const blogPosts: BlogPost[] = [
       "Bursa’da sıradan restoran turundan sıkılan çiftler için yürüyüş, tarihi çarşı, manzara ve merkezi apart molası içeren pratik tarih fikirleri.",
     publishedAt: BLOG_PUBLISHED_AT,
     updatedAt: BLOG_PUBLISHED_AT,
+    images: [
+      {
+        src: "/images/oda-marmara-oturma-tv.jpg",
+        alt: "Buluş Apart oturma alanı ve TV köşesi; Bursa'da sevgiliyle sakin tarih molası",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-yatak-koltuk.jpg",
+        alt: "Bursa günlük kiralık dairede yatak ve sarı koltuk; Osmangazi merkezde çift kalışı",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-genel-2.jpg",
+        alt: "Buluş Apart eşyalı genel oda görünümü; Tophane ve çarşı sonrası dinlenme alanı",
+        position: roomPos,
+      },
+      {
+        src: "/images/banyo.jpg",
+        alt: "Buluş Apart modern banyo; Bursa merkez apartta temiz ve kullanıma hazır duş",
+        position: bathPos,
+      },
+    ],
     answerLead: [
       "Bursa’da sevgiliyle değişik bir gün için pahalı sürprizler şart değildir; Tophane manzarası, Kozahan çayı, Kapalıçarşı yürüyüşü ve merkezde sakin bir apart molası çoğu çifte yeter.",
       "Osmangazi ve Altıparmak aksında kısa bir şehir turu sonrası eşyalı dairede dinlenmek, günü hem dışarıda hem içeride dengeler.",
@@ -406,6 +454,23 @@ export const blogPosts: BlogPost[] = [
       "7464 sayılı Kanun çerçevesinde kısa süreli konut kiralamalarının izin belgesi ve kat malikleri kararına bağlandığını nötr bir dille özetleyen rehber.",
     publishedAt: BLOG_PUBLISHED_AT,
     updatedAt: BLOG_PUBLISHED_AT,
+    images: [
+      {
+        src: "/images/oda-marmara-genel-1.jpg",
+        alt: "Buluş Apart Osmangazi eşyalı daire genel görünüm; Bursa günlük apart örneği",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-genel-3.jpg",
+        alt: "Bursa merkez günlük kiralık daire oturma ve yatak düzeni; Buluş Apart oda",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-genel-4.jpg",
+        alt: "Eşyalı Buluş Apart stüdyo oda; günlük apart konaklamasında hazır mobilya düzeni",
+        position: roomPos,
+      },
+    ],
     answerLead: [
       "Günlük apartlar Türkiye’de yasak değildir; ancak konutların turizm amaçlı ve kısa süreli kiralanması 7464 sayılı Kanun ile kurallara bağlanmıştır.",
       "Kanuna göre, en fazla yüz gün süreli turizm amaçlı kiralamalarda sözleşme yapılmadan önce Kültür ve Turizm Bakanlığından izin belgesi alınması gerekir; birden fazla bağımsız bölümlü binalarda kat maliklerinin oy birliğiyle alınan karar da aranır.",
@@ -577,6 +642,28 @@ export const blogPosts: BlogPost[] = [
       "Günlük kiralık daire, günlük apart ve turizm amaçlı kısa süreli kiralama gibi terimlerin ne anlama geldiğini ve Bursa’da nasıl kullanıldığını anlatan rehber.",
     publishedAt: BLOG_PUBLISHED_AT,
     updatedAt: BLOG_PUBLISHED_AT,
+    images: [
+      {
+        src: "/images/oda-marmara-oturma-1.jpg",
+        alt: "Bursa günlük apart oturma alanı; Buluş Apart eşyalı kiralık daire örneği",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-genel-2.jpg",
+        alt: "Günlük kiralık daire genel görünüm; Osmangazi merkezde mobilyalı Buluş Apart",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-yatak-on.jpg",
+        alt: "Günlük ev kiralama için hazır yatak alanı; Bursa apart temiz oda",
+        position: roomPos,
+      },
+      {
+        src: "/images/banyo.jpg",
+        alt: "Günlük apart banyo detayı; Buluş Apart cam kabinli duş ve lavabo",
+        position: bathPos,
+      },
+    ],
     answerLead: [
       "Günlük ev kiralamaya günlük dilde çoğu zaman “günlük apart”, “günlük kiralık daire” veya “kısa süreli kiralık ev” denir.",
       "Mevzuatta bu tür kısa süreli konut kiralamaları, şartları sağlandığında “turizm amaçlı kiralama” kapsamında ele alınabilir; halk arasında apart otel tarzı konaklama ile de karıştırılır.",
@@ -751,6 +838,28 @@ export const blogPosts: BlogPost[] = [
       "Günlük daire kiralamadan önce kimlik, tarih, kişi sayısı ve güvenlik kontrollerini adım adım anlatan pratik Bursa rehberi.",
     publishedAt: BLOG_PUBLISHED_AT,
     updatedAt: BLOG_PUBLISHED_AT,
+    images: [
+      {
+        src: "/images/oda-marmara-genel-1.jpg",
+        alt: "Günlük kiralık daire için hazır Buluş Apart oda; Bursa Osmangazi eşyalı konaklama",
+        position: roomPos,
+      },
+      {
+        src: "/images/oda-marmara-oturma-2.jpg",
+        alt: "Rezervasyon öncesi istenen güncel daire fotoğrafı örneği; Buluş Apart oturma köşesi",
+        position: roomPos,
+      },
+      {
+        src: "/images/banyo.jpg",
+        alt: "Günlük apart girişinde kontrol edilen banyo; Buluş Apart temiz duş alanı",
+        position: bathPos,
+      },
+      {
+        src: "/images/oda-marmara-yatak.jpg",
+        alt: "Kalış için hazırlanmış yatak; Bursa günlük kiralık daire checklist görseli",
+        position: roomPos,
+      },
+    ],
     answerLead: [
       "Günlük kiralık daire için kiracı tarafında genellikle geçerli kimlik, net kalış tarihi, kişi sayısı ve telefonla doğrulanmış rezervasyon yeterlidir.",
       "Girişte kimlik bilgisi alınması yaygındır; ödeme ve depozito koşulları işletmeye göre değişir, baştan sorulmalıdır.",
