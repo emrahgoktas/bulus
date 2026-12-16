@@ -36,6 +36,7 @@ export const navItems = [
   { href: "/bursa-apart-saatlik", label: "Saatlik" },
   { href: "/bursa-apart-haftalik", label: "Haftalık" },
   { href: "/bursa-apart-aylik", label: "Aylık" },
+  { href: "/blog", label: "Blog" },
   { href: "/iletisim", label: "İletişim" },
 ] as const;
 
@@ -52,6 +53,7 @@ const pageNames: Record<string, string> = {
   "/bursa-apart-haftalik": "Bursa Apart Haftalık",
   "/bursa-apart-aylik": "Bursa Apart Aylık",
   "/iletisim": "iletişim",
+  "/blog": "blog",
   "/osmangazi": "Osmangazi apart",
   "/altiparmak": "Altıparmak apart",
   "/heykel-apart": "Bursa Heykel Apart",
@@ -67,6 +69,7 @@ const pageNames: Record<string, string> = {
 };
 
 export function pageNameFromPath(pathname: string) {
+  if (pathname.startsWith("/blog/")) return "blog";
   return pageNames[pathname] ?? "Bursa Apart";
 }
 

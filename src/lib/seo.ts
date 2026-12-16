@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import type { BlogPost } from "@/lib/blog";
 import type { FaqItem, LandingPage } from "@/lib/content";
 import { mapsHref, site } from "@/lib/site";
 
 export function absoluteUrl(path: string) {
   return new URL(path, site.url).href;
+}
+
+function socialImage() {
+  return {
+    url: absoluteUrl("/opengraph-image"),
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — ${site.host}`,
+  };
 }
 
 export function buildMetadata(page: {
@@ -12,12 +22,7 @@ export function buildMetadata(page: {
   path: string;
 }): Metadata {
   const url = absoluteUrl(page.path);
-  const image = {
-    url: absoluteUrl("/opengraph-image"),
-    width: 1200,
-    height: 630,
-    alt: `${site.name} — ${site.host}`,
-  };
+  const image = socialImage();
 
   return {
     title: { absolute: page.title },
@@ -36,6 +41,40 @@ export function buildMetadata(page: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      images: [image.url],
+    },
+  };
+}
+
+export function buildArticleMetadata(post: {
+  title: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+  updatedAt?: string;
+}): Metadata {
+  const url = absoluteUrl(post.path);
+  const image = socialImage();
+
+  return {
+    title: { absolute: post.title },
+    description: post.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      locale: "tr_TR",
+      url,
+      siteName: site.host,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt ?? post.publishedAt,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
       images: [image.url],
     },
   };
@@ -159,4 +198,32 @@ export function landingJsonLd(page: LandingPage) {
     ]),
     faqJsonLd(page.faqs),
   ];
+}
+
+export function articleJsonLd(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    inLanguage: "tr-TR",
+    mainEntityOfPage: absoluteUrl(post.path),
+    author: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/logo.png"),
+      },
+    },
+    image: [absoluteUrl("/opengraph-image")],
+  };
 }

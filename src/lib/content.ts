@@ -1,4 +1,5 @@
 import type { Photo } from "@/lib/apartments";
+import { BLOG_PUBLISHED_AT, getAllBlogPosts } from "@/lib/blog";
 import { jakuziPages } from "@/lib/jakuzi-pages";
 
 export type FaqItem = {
@@ -690,6 +691,13 @@ export const indexableRoutes: {
     lastModified: "2026-12-14",
   })),
   { path: contactPage.path, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: BLOG_PUBLISHED_AT },
+  ...getAllBlogPosts().map((post) => ({
+    path: post.path,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+    lastModified: post.updatedAt,
+  })),
   { path: "/hakkimizda", priority: 0.5, changeFrequency: "monthly" },
   { path: "/kvkk", priority: 0.4, changeFrequency: "monthly" },
   { path: "/gizlilik-politikasi", priority: 0.4, changeFrequency: "monthly" },

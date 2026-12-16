@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
+import { JsonLd } from "@/components/json-ld";
+import { formatBlogDate, getAllBlogPosts } from "@/lib/blog";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const path = "/blog";
+
+export const metadata = buildMetadata({
+  title: "Blog | Bursa Apart Rehberi | Buluş Apart",
+  description:
+    "Bursa günlük apart, sevgiliyle gezilecek yerler ve kısa süreli kiralama hakkında rehber yazılar. Buluş Apart blog.",
+  path,
+});
+
+export default function BlogIndexPage() {
+  const posts = getAllBlogPosts();
+
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Ana Sayfa", path: "/" },
+          { name: "Blog", path },
+        ])}
+      />
+      <section className="bg-white">
+        <div className="mx-auto w-full max-w-3xl px-4 py-8 md:py-12">
+          <Breadcrumb items={[{ name: "Ana Sayfa", path: "/" }, { name: "Blog" }]} />
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+            Bursa Apart Blog
+          </h1>
+          <p className="mt-4 text-base leading-7 text-muted">
+            Günlük kiralama, Bursa merkezde konaklama ve şehirde sakin planlar hakkında {site.name}{" "}
+            rehberleri. Sorularınız için telefon veya WhatsApp yeterlidir.
+          </p>
+          <ul className="mt-10 space-y-4">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <article className="rounded-2xl border border-line p-5 hover:border-ink">
+                  <p className="text-sm font-semibold text-muted">
+                    <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+                  </p>
+                  <h2 className="mt-2 text-xl font-bold tracking-tight text-ink">
+                    <Link href={post.path} className="hover:text-coral-text">
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 text-base leading-7 text-muted">{post.excerpt}</p>
+                  <Link
+                    href={post.path}
+                    className="mt-4 inline-flex text-sm font-bold text-coral-text underline underline-offset-4"
+                  >
+                    Yazıyı oku
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
