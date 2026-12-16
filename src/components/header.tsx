@@ -22,7 +22,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center gap-2 px-4 md:h-24 md:gap-3">
         <Logo />
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Ana menü">
-          {navItems.slice(1, 5).map((item) => {
+          {navItems.slice(1, 6).map((item) => {
             const active = pathname === item.href;
             return (
               <Link
