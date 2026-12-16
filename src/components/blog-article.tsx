@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Faq } from "@/components/faq";
@@ -30,6 +31,46 @@ function RichParagraph({ parts }: { parts: BlogTextPart[] }) {
         );
       })}
     </p>
+  );
+}
+
+function BlogPhotoGrid({ post }: { post: BlogPost }) {
+  const photos = post.images;
+  if (photos.length === 0) return null;
+
+  return (
+    <figure className="mt-8">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {photos.map((photo, index) => {
+          const featured = index === 0;
+          return (
+            <div
+              key={`${photo.src}-${index}`}
+              className={`relative overflow-hidden rounded-2xl bg-surface ${
+                featured ? "aspect-[3/2] sm:col-span-2" : "aspect-[3/2]"
+              }`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes={
+                  featured
+                    ? "(max-width: 768px) 100vw, 768px"
+                    : "(max-width: 640px) 100vw, 384px"
+                }
+                preload={featured}
+                className="object-cover"
+                style={photo.position ? { objectPosition: photo.position } : undefined}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <figcaption className="mt-3 text-sm text-muted">
+        {site.name} daire fotoğrafları — Demirtaşpaşa, Osmangazi/Bursa.
+      </figcaption>
+    </figure>
   );
 }
 
@@ -70,7 +111,9 @@ export function BlogArticle({ post }: { post: BlogPost }) {
             </h1>
           </header>
 
-          <div className="mt-6 space-y-4 border-b border-line pb-8">
+          <BlogPhotoGrid post={post} />
+
+          <div className="mt-8 space-y-4 border-b border-line pb-8">
             {post.answerLead.map((paragraph) => (
               <p key={paragraph} className="text-base leading-7 text-ink">
                 {paragraph}
@@ -110,17 +153,36 @@ export function BlogArticle({ post }: { post: BlogPost }) {
             <section className="mt-12">
               <h2 className="text-xl font-bold tracking-tight text-ink">İlgili yazılar</h2>
               <ul className="mt-4 space-y-3">
-                {related.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={item.path}
-                      className="block rounded-xl border border-line px-4 py-3 hover:border-ink"
-                    >
-                      <span className="font-semibold text-ink">{item.title}</span>
-                      <span className="mt-1 block text-sm text-muted">{item.excerpt}</span>
-                    </Link>
-                  </li>
-                ))}
+                {related.map((item) => {
+                  const cover = item.images[0];
+                  return (
+                    <li key={item.slug}>
+                      <Link
+                        href={item.path}
+                        className="flex gap-3 rounded-xl border border-line p-3 hover:border-ink sm:gap-4"
+                      >
+                        {cover ? (
+                          <span className="relative block h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-surface">
+                            <Image
+                              src={cover.src}
+                              alt={cover.alt}
+                              fill
+                              sizes="112px"
+                              className="object-cover"
+                              style={
+                                cover.position ? { objectPosition: cover.position } : undefined
+                              }
+                            />
+                          </span>
+                        ) : null}
+                        <span className="min-w-0">
+                          <span className="font-semibold text-ink">{item.title}</span>
+                          <span className="mt-1 block text-sm text-muted">{item.excerpt}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ) : null}

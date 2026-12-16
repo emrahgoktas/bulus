@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
@@ -35,28 +36,48 @@ export default function BlogIndexPage() {
             Günlük kiralama, Bursa merkezde konaklama ve şehirde sakin planlar hakkında {site.name}{" "}
             rehberleri. Sorularınız için telefon veya WhatsApp yeterlidir.
           </p>
-          <ul className="mt-10 space-y-4">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <article className="rounded-2xl border border-line p-5 hover:border-ink">
-                  <p className="text-sm font-semibold text-muted">
-                    <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-                  </p>
-                  <h2 className="mt-2 text-xl font-bold tracking-tight text-ink">
-                    <Link href={post.path} className="hover:text-coral-text">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 text-base leading-7 text-muted">{post.excerpt}</p>
-                  <Link
-                    href={post.path}
-                    className="mt-4 inline-flex text-sm font-bold text-coral-text underline underline-offset-4"
-                  >
-                    Yazıyı oku
-                  </Link>
-                </article>
-              </li>
-            ))}
+          <ul className="mt-10 space-y-5">
+            {posts.map((post, index) => {
+              const cover = post.images[0];
+              return (
+                <li key={post.slug}>
+                  <article className="overflow-hidden rounded-2xl border border-line hover:border-ink">
+                    {cover ? (
+                      <Link href={post.path} className="relative block aspect-[16/9] bg-surface">
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 768px"
+                          preload={index === 0}
+                          className="object-cover"
+                          style={
+                            cover.position ? { objectPosition: cover.position } : undefined
+                          }
+                        />
+                      </Link>
+                    ) : null}
+                    <div className="p-5">
+                      <p className="text-sm font-semibold text-muted">
+                        <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+                      </p>
+                      <h2 className="mt-2 text-xl font-bold tracking-tight text-ink">
+                        <Link href={post.path} className="hover:text-coral-text">
+                          {post.title}
+                        </Link>
+                      </h2>
+                      <p className="mt-2 text-base leading-7 text-muted">{post.excerpt}</p>
+                      <Link
+                        href={post.path}
+                        className="mt-4 inline-flex text-sm font-bold text-coral-text underline underline-offset-4"
+                      >
+                        Yazıyı oku
+                      </Link>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
