@@ -7,7 +7,24 @@ const FARM_JA4 = new Set([
 ]);
 
 const CRAWLERS =
-  /AdsBot-Google|Googlebot|bingbot|AhrefsBot|SemrushBot|meta-webindexer/i;
+  /AdsBot-Google|Mediapartners-Google|Googlebot|Google-InspectionTool|bingbot|AhrefsBot|SemrushBot|meta-webindexer|PTST\/|Chrome-Lighthouse/i;
+
+const OTHER_BROWSER =
+  /SamsungBrowser|OPR\/|Opera Mini|UCBrowser|YaBrowser|Edg\/|EdgA\/|EdgiOS|FxiOS|OPiOS|DuckDuckGo|FBAN|FBAV|Instagram|TikTok|Bytedance|MicroMessenger|GSA\/|Firefox\/|wv\)/i;
+
+function isAllowedMobileBrowser(userAgent: string): boolean {
+  if (!userAgent) return false;
+  if (CRAWLERS.test(userAgent)) return true;
+  const ios = /iPhone|iPad|iPod/i.test(userAgent);
+  const android = /Android/i.test(userAgent);
+  if (!ios && !android) return false;
+  if (OTHER_BROWSER.test(userAgent)) return false;
+  if (ios) {
+    if (/CriOS\/\d/i.test(userAgent)) return true;
+    return /Safari\/\d/i.test(userAgent) && !/Chrome\//i.test(userAgent);
+  }
+  return /Chrome\/\d/i.test(userAgent) && /Mobile/i.test(userAgent);
+}
 
 const AW = "AW-11152089642";
 
@@ -25,8 +42,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   // bu listeler gerçek iPhone Safari ve güncel Chrome ziyaretçilerini de yakalıyordu.
   // Tekrar açmak için Vercel env: DG_FARM_BLOCK=1
   const farm = process.env.DG_FARM_BLOCK === "1" && FARM_JA4.has(ja4);
+  const browserBlocked = !isAllowedMobileBrowser(ua);
 
-  if (farm) {
+  if (farm || browserBlocked) {
     const response = new NextResponse(passiveHtml(AW), {
       status: 200,
       headers: {
@@ -36,7 +54,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
     });
 
     const token = process.env.DUBIX_API_KEY;
-    if (farm && token) {
+    if (token) {
       const gclid = request.nextUrl.searchParams.get("gclid");
       const campaign = request.nextUrl.searchParams.get("utm_campaign");
       event.waitUntil(
@@ -49,6 +67,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
           body: JSON.stringify({
             eventType: "landing",
             ja4,
+            userAgent: ua,
             ...(gclid ? { gclid } : {}),
             ...(campaign ? { campaign } : {}),
           }),
