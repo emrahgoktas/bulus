@@ -143,13 +143,17 @@ export const gunlukPage: LandingPage = {
   gallery: [hero.genel2, hero.yatakOn, hero.banyo],
   introTitle: "Kısa şehir planı için günlük kiralık daire",
   paragraphs: [
-    "Bursa günlük kiralık daire arayanlar için Buluş Apart, Osmangazi ve Altıparmak'ta eşyalı apart daireler sunar. Günlük kiralık Bursa konaklaması, şehre kısa süreli gelenler içindir: Heykel, Setbaşı ve çarşıya yakın, temiz ve eşyalı bir dairede kalırsınız.",
+    "Bursa günlük kiralık daire arayanlar için Buluş Apart, Osmangazi ve Altıparmak'ta eşyalı apart daireler sunar. Günlük kiralık Bursa konaklaması, şehre kısa süreli gelenler içindir: temiz ve eşyalı bir dairede kalırsınız. Demirtaşpaşa Metro'ya 7 dakika yürüme mesafesi (507 m), Şehreküstü Metro'ya 12 dakika yürüme (915 m).",
+    "Heykel 14 dakika yürüme (1,1 km), Kozahan Tarihi Çarşı 15 dakika yürüme (1,1 km), Setbaşı 16 dakika yürüme (1,2 km), Ulu Camii ve Zafer Plaza 18 dakika yürüme (1,3 km). Heykel'de Bursa Kent Müzesi, Setbaşı'nda Tarihi Irgandı Köprüsü vardır. Çarşıdaki Kozahan, Tarihi Kapalı Çarşı ve Ulu Camii ile Tophane'deki Osman Gazi ve Orhan Gazi Türbeleri de Osmangazi merkezinin tarihi yerleri arasındadır.",
     "İş görüşmesi, hastane randevusu veya aile ziyaretinde mutfaklı günlük kiralık daire, otel odasına göre daha rahat eder. Günlük kiralık ev arayanlar da aynı daireleri sorabilir. Müsait daireyi kişi sayınıza göre telefonda ayırırız.",
     "Online ödeme ve site üzerinden rezervasyon yok. Fiyat, süre ve daire tipine göre değişir; net rakamı aradığınızda söyleriz. Giriş saati doluluğa bağlıdır, aynı gün için de sorabilirsiniz.",
   ],
   highlights: [
     { title: "Aynı gün giriş", text: "Müsaitlik varsa beklemeden o gün teslim ederiz." },
-    { title: "Merkezde kalın", text: "Osmangazi ve Altıparmak çevresinde yürüyerek işinizi görün." },
+    {
+      title: "Merkezde kalın",
+      text: "Demirtaşpaşa Metro'ya 7 dakika yürüme mesafesi. Heykel, Kozahan, Setbaşı ve Zafer Plaza yürüme mesafesinde.",
+    },
     { title: "Net fiyat", text: "Süre ve kişi sayısı belli olunca fiyatı telefonda söyleriz." },
   ],
   apartmentIds: ["altiparmak-suit", "heykel-studio", "setbasi-daire", "carsi-loft", "panorama-oda"],
@@ -183,6 +187,11 @@ export const gunlukPage: LandingPage = {
       question: "Günlük kiralık daire ile otel odası arasındaki fark nedir?",
       answer:
         "Günlük kiralık dairede yatak, oturma alanı, temel mutfak eşyası ve banyo birlikte gelir; ücretsiz Wi-Fi standarttır. Hangi dairede ne olduğunu fotoğrafla gösteririz.",
+    },
+    {
+      question: "Yakındaki müzeler ve tarihi yerler nerede?",
+      answer:
+        "Heykel'de Bursa Kent Müzesi, Setbaşı'nda Tarihi Irgandı Köprüsü vardır. Çarşıda Kozahan, Tarihi Kapalı Çarşı ve Ulu Camii bulunur. Tophane'deki Osman Gazi ve Orhan Gazi Türbeleri de Osmangazi merkezindedir. Demirtaşpaşa Metro'ya 7 dakika yürüme mesafesi; Şehreküstü Metro, Heykel, Kozahan, Setbaşı ve Zafer Plaza da yürüme mesafesindedir.",
     },
   ],
   finalTitle: "Günlük kiralık daire için müsaitliği sorun",
@@ -607,7 +616,7 @@ export const homePage = {
     {
       question: "Daireler nerede?",
       answer:
-        "Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa. Altıparmak, Heykel, Setbaşı ve çarşı yakınımızdadır.",
+        "Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa. Altıparmak, Heykel, Setbaşı ve çarşı yakınımızdadır. Demirtaşpaşa Metro'ya 7 dakika yürüme mesafesi; Kozahan ve Zafer Plaza da yürüme mesafesindedir.",
     },
     {
       question: "Fotoğraflar güncel mi?",
