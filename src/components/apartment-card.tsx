@@ -5,7 +5,10 @@ import { stayLabels, type Apartment } from "@/lib/apartments";
 export function ApartmentCard({ apartment }: { apartment: Apartment }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white">
-      <Gallery images={apartment.images} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+      <Gallery
+        images={apartment.images}
+        sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc((100vw - 3rem) / 2), 360px"
+      />
       <div className="flex flex-1 flex-col p-4">
         <ul className="flex flex-wrap gap-1.5">
           {apartment.stays.map((stay) => (

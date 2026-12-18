@@ -9,9 +9,10 @@ function getDubixGuardToken() {
 }
 
 /**
- * DubixGuard click-protection snippet at end of <body>:
- * 1) inline config (must run first)
- * 2) deferred SDK — same order as the vendor snippet; root layout loads once.
+ * DubixGuard click-protection snippet:
+ * 1) inline config (must exist before the SDK runs)
+ * 2) SDK after load, or on the first pointer/key, so it is not render-blocking
+ *    and still attaches before a typical contact click.
  */
 export function DubixGuard() {
   const token = getDubixGuardToken();
@@ -30,6 +31,8 @@ export function DubixGuard() {
     },
   };
 
+  const loader = `(function(){var src=${JSON.stringify(SDK_SRC)};function load(){if(document.querySelector('script[data-dg-sdk]'))return;var s=document.createElement('script');s.src=src;s.async=true;s.setAttribute('data-dg-sdk','');document.body.appendChild(s);}function arm(){setTimeout(load,3500);}if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true});window.addEventListener('pointerdown',load,{once:true,passive:true});window.addEventListener('keydown',load,{once:true});})();`;
+
   return (
     <>
       <script
@@ -37,7 +40,7 @@ export function DubixGuard() {
           __html: `window.DubixGuardConfig=${JSON.stringify(config)};`,
         }}
       />
-      <script src={SDK_SRC} defer />
+      <script dangerouslySetInnerHTML={{ __html: loader }} />
     </>
   );
 }

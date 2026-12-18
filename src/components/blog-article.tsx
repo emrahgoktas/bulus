@@ -56,10 +56,12 @@ function BlogPhotoGrid({ post }: { post: BlogPost }) {
                 fill
                 sizes={
                   featured
-                    ? "(max-width: 768px) 100vw, 768px"
-                    : "(max-width: 640px) 100vw, 384px"
+                    ? "(max-width: 768px) calc(100vw - 2rem), 720px"
+                    : "(max-width: 640px) calc(100vw - 2rem), 360px"
                 }
                 preload={featured}
+                loading={featured ? "eager" : "lazy"}
+                fetchPriority={featured ? "high" : "low"}
                 className="object-cover"
                 style={photo.position ? { objectPosition: photo.position } : undefined}
               />
@@ -168,6 +170,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
                               alt={cover.alt}
                               fill
                               sizes="112px"
+                              fetchPriority="low"
                               className="object-cover"
                               style={
                                 cover.position ? { objectPosition: cover.position } : undefined

@@ -80,6 +80,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${sans.className} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white text-ink">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.addEventListener('pointerdown',function(){document.documentElement.classList.add('has-interacted')},{once:true,passive:true});document.addEventListener('keydown',function(){document.documentElement.classList.add('has-interacted')},{once:true});",
+          }}
+        />
         <JsonLd data={lodgingJsonLd()} />
         <a
           href="#icerik"

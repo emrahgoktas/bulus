@@ -16,7 +16,43 @@ declare global {
   interface Window {
     dataLayer: unknown[];
     gtag?: (...args: unknown[]) => void;
+    /** Starts the deferred gtag.js download. Defined by the analytics bootstrap. */
+    __loadGtag?: () => void;
   }
+}
+
+const GTAG_SCRIPT_ID = "gtag-js";
+
+function installGtagStub() {
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag === "function") return;
+
+  // gtag.js replays `arguments` objects from dataLayer. A rest array is not replayed.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+}
+
+/** Queue hits immediately and start gtag.js if the deferred loader has not run yet. */
+export function ensureGtagLoaded() {
+  if (typeof window === "undefined") return;
+  installGtagStub();
+
+  if (typeof window.__loadGtag === "function") {
+    window.__loadGtag();
+    return;
+  }
+
+  if (typeof document === "undefined" || document.getElementById(GTAG_SCRIPT_ID)) return;
+  const adsId = getGoogleAdsId();
+  if (!adsId) return;
+
+  const script = document.createElement("script");
+  script.id = GTAG_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(adsId)}`;
+  document.head.appendChild(script);
 }
 
 function sanitizeAdsId(value: string | undefined) {
@@ -80,7 +116,10 @@ function linkLocation(link: Element | undefined) {
 /** GA4 key event for the same contact click. Does not navigate or touch Ads. */
 export function trackGa4ContactClick(kind: AdsConversionKind, link?: Element) {
   const measurementId = getGa4MeasurementId();
-  if (!measurementId || typeof window === "undefined" || typeof window.gtag !== "function") return;
+  if (!measurementId || typeof window === "undefined") return;
+
+  ensureGtagLoaded();
+  if (typeof window.gtag !== "function") return;
 
   // page_path is a gtag control that rewrites the hit URL, so the path goes out as link_path.
   window.gtag("event", kind === "phone" ? "phone_click" : "whatsapp_click", {
@@ -103,11 +142,7 @@ export function trackAdsConversion(kind: AdsConversionKind, url?: string) {
     return;
   }
 
-  const gtag = window.gtag;
-  if (typeof gtag !== "function") {
-    if (url) window.location.href = url;
-    return;
-  }
+  ensureGtagLoaded();
 
   let done = false;
   const finish = () => {
@@ -116,8 +151,11 @@ export function trackAdsConversion(kind: AdsConversionKind, url?: string) {
     window.location.href = url;
   };
 
-  gtag("event", "conversion", {
+  // Beacon so a click that starts the deferred script still leaves the hit
+  // if navigation wins the race. event_callback covers the usual path.
+  window.gtag?.("event", "conversion", {
     send_to: sendTo,
+    transport_type: "beacon",
     event_callback: finish,
     event_timeout: 2000,
   });

@@ -103,6 +103,8 @@ export function Gallery({
           fill
           sizes={sizes}
           preload={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
           className="object-cover motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
           style={cover.position ? { objectPosition: cover.position } : undefined}
         />
@@ -152,7 +154,8 @@ export function Gallery({
                     fill
                     sizes="100vw"
                     quality={90}
-                    priority
+                    loading="eager"
+                    fetchPriority="auto"
                     className="object-contain"
                   />
                 </div>
@@ -191,6 +194,7 @@ export function Gallery({
                       alt=""
                       fill
                       sizes="96px"
+                      fetchPriority="low"
                       className="object-cover"
                       style={image.position ? { objectPosition: image.position } : undefined}
                     />
