@@ -48,8 +48,10 @@ export default function BlogIndexPage() {
                           src={cover.src}
                           alt={cover.alt}
                           fill
-                          sizes="(max-width: 768px) 100vw, 768px"
+                          sizes="(max-width: 768px) calc(100vw - 2rem), 720px"
                           preload={index === 0}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "low"}
                           className="object-cover"
                           style={
                             cover.position ? { objectPosition: cover.position } : undefined

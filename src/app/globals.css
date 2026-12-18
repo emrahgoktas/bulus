@@ -17,12 +17,19 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Smooth scrolling is enabled after the first input. Programmatic
+     scroll-behavior: smooth is counted as CLS by lab tools. */
+  scroll-behavior: auto;
   color-scheme: light;
 }
 
+html.has-interacted {
+  scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  html.has-interacted {
     scroll-behavior: auto;
   }
 }

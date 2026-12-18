@@ -61,7 +61,9 @@ export function MobileCtaBar() {
       resizeObserver.observe(banner);
     };
 
-    const sync = () => {
+    let frame = 0;
+
+    const syncNow = () => {
       const banner = findConsentBanner();
       if (banner !== observedBanner) {
         observeBanner(banner);
@@ -72,14 +74,22 @@ export function MobileCtaBar() {
       }
     };
 
-    sync();
+    const sync = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        syncNow();
+      });
+    };
+
+    syncNow();
 
     const mutationObserver = new MutationObserver(sync);
+    // childList only: the consent banner is appended to body. Watching every
+    // style/class mutation on the tree runs during hydration and adds TBT.
     mutationObserver.observe(document.body, {
       childList: true,
       subtree: true,
-      attributes: true,
-      attributeFilter: ["style", "class"],
     });
     window.addEventListener("resize", sync);
 
@@ -87,6 +97,7 @@ export function MobileCtaBar() {
       mutationObserver.disconnect();
       resizeObserver?.disconnect();
       window.removeEventListener("resize", sync);
+      if (frame) window.cancelAnimationFrame(frame);
       document.documentElement.style.setProperty("--dg-banner-height", "0px");
     };
   }, []);

@@ -56,7 +56,7 @@ export function Hero({
         <Gallery
           images={images}
           priority
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1152px) calc((100vw - 4.5rem) / 2), 540px"
           className="order-2 rounded-2xl md:order-none"
         />
       </div>

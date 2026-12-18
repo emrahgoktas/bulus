@@ -1,15 +1,56 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { PhoneTextLink } from "@/components/cta-buttons";
 import { mapsEmbedSrc, mapsHref, site, formattedAddress } from "@/lib/site";
 
+const frameClass = "h-[340px] w-full rounded-2xl border border-line bg-white md:h-[380px]";
+const mapLabel = "Buluş Apart haritası, Demirtaşpaşa Osmangazi Bursa";
+
+/**
+ * The Maps embed is ~480 KiB. Keep the same frame, and attach the iframe
+ * only once the frame is near the viewport so it does not compete with LCP.
+ */
 export function MapEmbed({ className = "" }: { className?: string }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const holderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = holderRef.current;
+    if (!el || src) return;
+
+    const load = () => setSrc((current) => current ?? mapsEmbedSrc());
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        load();
+        observer.disconnect();
+      },
+      { rootMargin: "640px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [src]);
+
+  if (src) {
+    return (
+      <iframe
+        title={mapLabel}
+        src={src}
+        className={`${frameClass} ${className}`}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+    );
+  }
+
   return (
-    <iframe
-      title="Buluş Apart haritası, Demirtaşpaşa Osmangazi Bursa"
-      src={mapsEmbedSrc()}
-      className={`h-[340px] w-full rounded-2xl border border-line md:h-[380px] ${className}`}
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-      allowFullScreen
+    <div
+      ref={holderRef}
+      className={`${frameClass} ${className}`}
+      role="img"
+      aria-label={mapLabel}
     />
   );
 }

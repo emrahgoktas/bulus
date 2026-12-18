@@ -23,7 +23,8 @@ export function StayCards() {
                 src={page.hero.src}
                 alt={page.hero.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, 50vw"
+                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1152px) calc((100vw - 3rem) / 2), 540px"
+                fetchPriority="low"
                 className="object-cover"
                 style={page.hero.position ? { objectPosition: page.hero.position } : undefined}
               />

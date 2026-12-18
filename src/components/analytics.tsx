@@ -1,6 +1,20 @@
 import Script from "next/script";
 import { getGa4MeasurementId, getGoogleAdsId } from "@/lib/ads";
 
+/**
+ * gtag.js is kept off the LCP/TBT path. A few lines of inline stub queue
+ * GA4 and Google Ads config immediately; the library itself loads after the
+ * window load event, or at once if a phone/WhatsApp click calls __loadGtag.
+ */
+function gtagBootstrap(googleAdsId: string, ga4Id: string | null) {
+  const ga4Config = ga4Id
+    ? `gtag('config',${JSON.stringify(ga4Id)},{send_page_view:false});`
+    : "";
+  const src = JSON.stringify(`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`);
+
+  return `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',${JSON.stringify(googleAdsId)});${ga4Config}(function(){var src=${src};function load(){if(document.getElementById('gtag-js'))return;var s=document.createElement('script');s.id='gtag-js';s.async=true;s.src=src;document.head.appendChild(s);}window.__loadGtag=load;function arm(){setTimeout(load,3500);}if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true});})();`;
+}
+
 export function Analytics() {
   const googleAdsId = getGoogleAdsId();
   const ga4Id = getGa4MeasurementId();
@@ -10,15 +24,7 @@ export function Analytics() {
   return (
     <>
       {googleAdsId ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="google-ads-gtag" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${googleAdsId}');${ga4Id ? `gtag('config','${ga4Id}',{send_page_view:false});` : ""}`}
-          </Script>
-        </>
+        <script dangerouslySetInnerHTML={{ __html: gtagBootstrap(googleAdsId, ga4Id) }} />
       ) : null}
       {clarityId ? (
         <Script id="microsoft-clarity" strategy="lazyOnload">
