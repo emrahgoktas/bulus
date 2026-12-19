@@ -285,7 +285,7 @@ export const jakuziPages: JakuziPage[] = [
     title: "Bursa Günlük Jakuzili Kiralık Daire | Buluş Apart | bursaapartbulus.com",
     description:
       "Bursa günlük jakuzili kiralık daire. Osmangazi'de temiz, eşyalı, Wi-Fi'lı konaklama. Net fiyat için 7/24 arayın. bursaapartbulus.com",
-    h1: "Bursa günlük jakuzili kiralık daire",
+    h1: "Bursa Apart: Osmangazi Merkezde Eşyalı & Jakuzili Daireler",
     subtitle:
       "Bir gece için jakuzili, eşyalı ve temiz daire. Osmangazi merkezde, Wi-Fi hazır. Net fiyat için telefonla veya WhatsApp'tan ulaşın.",
     gallery: [photo.genel2, photo.yatakOn, photo.banyo],
