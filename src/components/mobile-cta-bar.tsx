@@ -111,8 +111,13 @@ export function MobileCtaBar() {
       style={{ bottom: bannerHeight, zIndex: 0x7fffffff }}
     >
       <div className={barInnerClassName}>
-        <PhoneLink size="lg" className="w-full px-2 text-sm" />
-        <WhatsAppLink pageName={pageName} size="lg" className="w-full px-2 text-sm" />
+        <PhoneLink size="lg" label="Hemen Ara" className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap" />
+        <WhatsAppLink
+          pageName={pageName}
+          size="lg"
+          label="WhatsApp'tan Sor"
+          className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap"
+        />
       </div>
     </div>
   );
@@ -126,8 +131,13 @@ export function MobileCtaFallback() {
       className={`${barClassName} bottom-0 z-40 bg-white`}
     >
       <div className={barInnerClassName}>
-        <PhoneLink size="lg" className="w-full px-2 text-sm" />
-        <WhatsAppLink pageName="Bursa Apart" size="lg" className="w-full px-2 text-sm" />
+        <PhoneLink size="lg" label="Hemen Ara" className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap" />
+        <WhatsAppLink
+          pageName="Bursa Apart"
+          size="lg"
+          label="WhatsApp'tan Sor"
+          className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap"
+        />
       </div>
     </div>
   );
