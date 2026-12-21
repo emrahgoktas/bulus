@@ -28,7 +28,7 @@ export function LandingView({ page }: { page: LandingPage }) {
           { name: page.navLabel },
         ]}
       />
-      <Section tone="surface" title="Neden Bursa Apart?" intro="Kısa konaklamada da, aylık planda da aynı söz: temiz daire, net bilgi, ulaşılabilir ekip.">
+      <Section tone="surface" title="Neden Buluş Apart?" intro="Kısa konaklamada da, aylık planda da aynı söz: temiz daire, net bilgi, ulaşılabilir ekip.">
         <Advantages />
       </Section>
       <Section title={page.introTitle}>

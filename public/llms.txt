@@ -1,0 +1,39 @@
+# Buluş Apart
+
+> Bursa Osmangazi'de eşyalı günlük, saatlik, haftalık ve aylık apart daire. Tek adres: Demirtaşpaşa, 2. Sabunevi Sk. No:6. Online ödeme yok; müsaitlik ve fiyat telefon veya WhatsApp ile.
+
+Marka: Buluş Apart (Buluş Apart Bursa). Site: https://www.bursaapartbulus.com
+Adres: Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa, Türkiye
+Telefon / WhatsApp: 0541 131 23 53 (+90 541 131 23 53)
+E-posta: info@bursaapartbulus.com
+Google Haritalar: https://www.google.com/maps?cid=10428497256266334914
+Çalışma: 7/24 telefon ve WhatsApp
+
+## Ana sayfalar
+
+- [Ana Sayfa](https://www.bursaapartbulus.com/): Genel tanıtım, daire tipleri, konum
+- [Günlük apart](https://www.bursaapartbulus.com/bursa-apart-gunluk): Günlük kiralık eşyalı daire
+- [Saatlik apart](https://www.bursaapartbulus.com/bursa-apart-saatlik): Kısa süreli / saatlik konaklama
+- [Haftalık apart](https://www.bursaapartbulus.com/bursa-apart-haftalik): Haftalık eşyalı daire
+- [Aylık apart](https://www.bursaapartbulus.com/bursa-apart-aylik): Aylık eşyalı konaklama
+- [Osmangazi](https://www.bursaapartbulus.com/osmangazi): Osmangazi merkez konaklama
+- [Altıparmak](https://www.bursaapartbulus.com/altiparmak): Altıparmak çevresi bilgi sayfası
+- [Heykel apart](https://www.bursaapartbulus.com/heykel-apart): Heykel çevresi bilgi sayfası
+- [İletişim](https://www.bursaapartbulus.com/iletisim): Telefon, WhatsApp, adres, harita
+- [Hakkımızda](https://www.bursaapartbulus.com/hakkimizda): İşletme, olanaklar, ulaşım
+- [Blog](https://www.bursaapartbulus.com/blog): Bursa konaklama rehberi (apart–otel farkı, fiyat, Sahibinden, Öğretmenevi, Park Apart soruları dahil)
+
+## Jakuzi sayfaları
+
+- [Jakuzili apart](https://www.bursaapartbulus.com/jakuzili-apart)
+- [Jakuzili apart Osmangazi](https://www.bursaapartbulus.com/jakuzili-apart-osmangazi)
+- [Günlük jakuzili daire](https://www.bursaapartbulus.com/bursa-gunluk-jakuzili-kiralik-daire)
+- [Merkez jakuzili apart](https://www.bursaapartbulus.com/bursa-merkez-jakuzili-apart)
+- [Osmangazi günlük jakuzili](https://www.bursaapartbulus.com/osmangazi-gunluk-kiralik-jakuzili-daire)
+
+## Notlar
+
+- Tek fiziksel adres vardır; semt adları yakındaki noktaları tarif eder, ayrı şube değildir.
+- Fiyat sitede yayımlanmaz; süre ve kişi sayısına göre telefonda söylenir.
+- Ayrı bir işletme olan bursaapart.com ile karıştırılmamalıdır.
+- Daha ayrıntılı özet: /llms-full.txt

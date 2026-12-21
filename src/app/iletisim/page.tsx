@@ -13,7 +13,7 @@ const checklist = [
   "Giriş tarihi ve tahmini süre",
   "Saatlik, günlük, haftalık veya aylık",
   "Kişi sayısı",
-  "Varsa semt tercihi: Altıparmak, Heykel, Setbaşı",
+  "Varsa daire tipi tercihi: stüdyo, 1+1, 2+1",
 ];
 
 export default function ContactPage() {
@@ -37,9 +37,7 @@ export default function ContactPage() {
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-line p-4">
               <dt className="text-sm font-bold text-muted">İşletme</dt>
-              <dd className="mt-1 text-lg font-bold text-ink">
-                {site.name} · {site.alternateName}
-              </dd>
+              <dd className="mt-1 text-lg font-bold text-ink">{site.name}</dd>
             </div>
             <div className="rounded-2xl border border-line p-4">
               <dt className="text-sm font-bold text-muted">Çalışma</dt>

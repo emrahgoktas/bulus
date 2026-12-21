@@ -11,7 +11,7 @@ const path = "/blog";
 export const metadata = buildMetadata({
   title: "Blog | Bursa Apart Rehberi | Buluş Apart",
   description:
-    "Bursa günlük apart, sevgiliyle gezilecek yerler ve kısa süreli kiralama hakkında rehber yazılar. Buluş Apart blog.",
+    "Bursa günlük apart, fiyat, apart–otel farkı ve kısa süreli kiralama hakkında rehber yazılar. Buluş Apart blog.",
   path,
 });
 
@@ -30,7 +30,7 @@ export default function BlogIndexPage() {
         <div className="mx-auto w-full max-w-3xl px-4 py-8 md:py-12">
           <Breadcrumb items={[{ name: "Ana Sayfa", path: "/" }, { name: "Blog" }]} />
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
-            Bursa Apart Blog
+            Buluş Apart Blog
           </h1>
           <p className="mt-4 text-base leading-7 text-muted">
             Günlük kiralama, Bursa merkezde konaklama ve şehirde sakin planlar hakkında {site.name}{" "}

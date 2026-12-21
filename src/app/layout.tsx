@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   applicationName: site.name,
   title: {
-    default: "Bursa Apart | Temiz Daireler | bursaapartbulus.com",
+    default: "Buluş Apart | Temiz Daireler | bursaapartbulus.com",
     template: "%s",
   },
   description: site.description,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    siteName: site.host,
+    siteName: site.name,
     url: site.url,
   },
   twitter: {

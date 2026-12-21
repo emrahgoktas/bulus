@@ -30,7 +30,7 @@ export default function Error({
           Yeniden dene
         </button>
         <PhoneLink className="w-full sm:w-auto" />
-        <WhatsAppLink pageName="Bursa Apart" className="w-full sm:w-auto" />
+        <WhatsAppLink pageName="Buluş Apart" className="w-full sm:w-auto" />
       </div>
     </section>
   );

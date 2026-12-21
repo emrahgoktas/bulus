@@ -132,7 +132,7 @@ const hero = {
 export const gunlukPage: LandingPage = {
   path: "/bursa-apart-gunluk",
   navLabel: "Günlük",
-  whatsappLabel: "Bursa Apart Günlük",
+  whatsappLabel: "Buluş Apart Günlük",
   title: "Bursa Günlük Kiralık Daire ve Apart | Buluş Apart",
   description:
     "Bursa günlük kiralık daire: Osmangazi ve Altıparmak'ta temiz, eşyalı apart. Heykel ve Setbaşı yakını, 7/24 telefon ve WhatsApp, net fiyat telefonda.",
@@ -202,8 +202,8 @@ export const gunlukPage: LandingPage = {
 export const saatlikPage: LandingPage = {
   path: "/bursa-apart-saatlik",
   navLabel: "Saatlik",
-  whatsappLabel: "Bursa Apart Saatlik",
-  title: "Bursa Apart Saatlik | Temiz Daireler | bursaapartbulus.com",
+  whatsappLabel: "Buluş Apart Saatlik",
+  title: "Buluş Apart Saatlik | Temiz Daireler | bursaapartbulus.com",
   description:
     "Bursa apart saatlik kiralık daire. Osmangazi ve Altıparmak'ta kısa süreli, temiz ve merkezi konaklama. 7/24 hat. bursaapartbulus.com",
   h1: "Bursa apart saatlik, Bursa apart Osmangazi saatlik ve Bursa apart Altıparmak saatlik",
@@ -258,8 +258,8 @@ export const saatlikPage: LandingPage = {
 export const haftalikPage: LandingPage = {
   path: "/bursa-apart-haftalik",
   navLabel: "Haftalık",
-  whatsappLabel: "Bursa Apart Haftalık",
-  title: "Bursa Apart Haftalık | Eşyalı Daire | bursaapartbulus.com",
+  whatsappLabel: "Buluş Apart Haftalık",
+  title: "Buluş Apart Haftalık | Eşyalı Daire | bursaapartbulus.com",
   description:
     "Bursa apart haftalık kiralık daire. Osmangazi ve Altıparmak'ta mutfaklı, Wi-Fi'lı, eşyalı konaklama. 7/24 arayın. bursaapartbulus.com",
   h1: "Bursa apart haftalık, Bursa apart Osmangazi haftalık ve Bursa apart Altıparmak haftalık",
@@ -314,8 +314,8 @@ export const haftalikPage: LandingPage = {
 export const aylikPage: LandingPage = {
   path: "/bursa-apart-aylik",
   navLabel: "Aylık",
-  whatsappLabel: "Bursa Apart Aylık",
-  title: "Bursa Apart Aylık | Eşyalı Daire | bursaapartbulus.com",
+  whatsappLabel: "Buluş Apart Aylık",
+  title: "Buluş Apart Aylık | Eşyalı Daire | bursaapartbulus.com",
   description:
     "Bursa apart aylık kiralık eşyalı daire. Osmangazi ve Altıparmak'ta uzun konaklama. Koşullar telefonda netleşir. bursaapartbulus.com",
   h1: "Bursa apart aylık, Bursa apart Osmangazi aylık ve Bursa apart Altıparmak aylık",
@@ -381,12 +381,12 @@ export const osmangaziPage: LandingPage = {
   gallery: [hero.genel3, hero.genel1, hero.banyo],
   introTitle: "Heykel, Setbaşı ve Kent Meydanı’nda Osmangazi apart",
   paragraphs: [
-    "Osmangazi, Bursa’nın merkez ilçesidir. Bursa apart Osmangazi arayanlar için Heykel ve Setbaşı çevresinde, Kent Meydanı’na yürüme mesafesindeki eşyalı dairelerle günlük, saatlik, haftalık ve aylık konaklama sunarız. Kent Meydanı apart veya Kent Meydanı günlük apart arıyorsanız aynı hattan müsaitliği sorun.",
-    "Heykel tarafında kısa konaklama, Setbaşı çevresinde biraz daha sakin sokaklar sık tercih edilir. Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık planların hepsinde aynı telefon hattı geçerlidir; Altıparmak, Heykel, Setbaşı, Kent Meydanı ve çarşı çevresinden kişi sayınıza uygun olanı ayırırız.",
+    "Osmangazi, Bursa’nın merkez ilçesidir. Bursa apart Osmangazi arayanlar için Demirtaşpaşa’daki tek adresimizden, Heykel, Setbaşı ve Kent Meydanı’na yürüme mesafesinde eşyalı dairelerle günlük, saatlik, haftalık ve aylık konaklama sunarız. Kent Meydanı apart veya Kent Meydanı günlük apart arıyorsanız aynı hattan müsaitliği sorun.",
+    "Heykel, Altıparmak, Setbaşı, Kent Meydanı ve çarşı yakınımızdaki referans noktalarıdır; ayrı şube değildir. Bursa apart Osmangazi günlük, saatlik, haftalık ve aylık planların hepsinde aynı telefon hattı ve aynı adres geçerlidir; kişi sayınıza uygun daire tipini ayırırız.",
     "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa. Net TL listesi sitede yoktur; başlangıç fiyatı ve müsaitlik için ara / WhatsApp. Giriş saatini ve güncel fotoğrafı ayırtmadan önce göndeririz.",
   ],
   highlights: [
-    { title: "Heykel & Setbaşı", text: "Merkez aksına ve bilinen duraklara yakın daireler." },
+    { title: "Heykel & Setbaşı", text: "Merkez aksına ve bilinen duraklara yürüme mesafesi." },
     { title: "Kent Meydanı", text: "Kent Meydanı çevresi için günlük ve kısa süreli seçenek." },
     { title: "Tek hat", text: "Başlangıç fiyatı ve müsaitlik için 7/24 ara / WhatsApp." },
   ],
@@ -400,19 +400,19 @@ export const osmangaziPage: LandingPage = {
   ],
   faqs: [
     {
-      question: "Osmangazi'de hangi çevrelerde daireniz var?",
+      question: "Osmangazi'de adresiniz neresi?",
       answer:
-        "Heykel, Setbaşı, Kent Meydanı, Altıparmak ve çarşı çevresi. Güncel boş daire hangi sokaktaysa onu söyleriz.",
+        "Demirtaşpaşa, 2. Sabunevi Sk. No:6. Heykel, Setbaşı, Kent Meydanı, Altıparmak ve çarşı bu adrese yürüme mesafesindedir.",
     },
     {
-      question: "Heykel veya Setbaşı’na yakın daire istersek?",
+      question: "Heykel veya Setbaşı’na yakın mısınız?",
       answer:
-        "Tercihinizi baştan yazın. Heykel aksı veya Setbaşı tarafı için o an müsait olan daireyi ve konumunu paylaşırız.",
+        "Evet; tek adresimiz Demirtaşpaşa’dadır ve bu noktalara yürüme mesafesindedir. Yol tarifini girişten önce paylaşırız.",
     },
     {
       question: "Kent Meydanı’na uzaklık nasıl?",
       answer:
-        "Çoğu dairemiz Kent Meydanı ve merkez duraklara yürüme veya kısa mesafe içindedir. Tam süreyi seçilen daireye göre tarif ederiz.",
+        "Adresimiz Kent Meydanı ve merkez duraklara yürüme veya kısa mesafe içindedir. Güncel yürüme süresini telefonda tarif ederiz.",
     },
     {
       question: "Fiyatı sitede görebiliyor muyum?",
@@ -437,21 +437,21 @@ export const altiparmakPage: LandingPage = {
   title: "Altıparmak Apart | Günlük Daire | bursaapartbulus.com",
   description:
     "Altıparmak apart daire. Bursa Altıparmak'ta günlük ve saatlik temiz, eşyalı konaklama. Merkezi konum, 7/24 hat. bursaapartbulus.com",
-  h1: "Bursa Apart Altıparmak Günlük Daire",
+  h1: "Buluş Apart Altıparmak Günlük Daire",
   subtitle:
-    "Bursa'nın bilinen merkez aksında, çarşıya ve ulaşımına yakın eşyalı daire. Kısa sürede de, haftalık planda da sorulabilir.",
+    "Bursa'nın bilinen merkez aksına yakın, çarşıya ve ulaşımına yakın eşyalı daire. Kısa sürede de, haftalık planda da sorulabilir.",
   hero: hero.genel1,
   gallery: [hero.genel1, hero.yatak, hero.yatakOn],
-  introTitle: "Bursa apart Altıparmak konumunda",
+  introTitle: "Bursa apart Altıparmak çevresinde",
   paragraphs: [
-    "Altıparmak, Osmangazi'nin hareketli merkez aksıdır. Bursa apart Altıparmak günlük ve Bursa apart Altıparmak saatlik talep, çarşıya ve duraklara yürümek isteyenler içindir.",
-    "Haftalık ve aylık için de aynı çevrede daha geniş daire bakarız. Bursa apart Osmangazi aramasının merkez ayağı bu bölgedir.",
-    "Sokak hareketlidir. Daha sakin bir ara sokak istiyorsanız bunu baştan söyleyin. Müsait daireyi ve kat bilgisini fotoğrafla birlikte iletiriz.",
+    "Altıparmak, Osmangazi'nin hareketli merkez aksıdır. Bursa apart Altıparmak günlük ve Bursa apart Altıparmak saatlik talep, çarşıya ve duraklara yürümek isteyenler içindir. Konaklama adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6’dır.",
+    "Haftalık ve aylık için de aynı adreste daha geniş daire tipi bakarız. Bursa apart Osmangazi aramasının merkez ayağı bu bölgedir.",
+    "Cadde aksı hareketlidir. Daha sakin bir kat veya oda düzeni istiyorsanız bunu baştan söyleyin. Müsait daire tipini ve kat bilgisini fotoğrafla birlikte iletiriz.",
   ],
   highlights: [
     { title: "Yürüme mesafesi", text: "Çarşı, yeme içme ve ulaşım yakındır." },
     { title: "Kısa konaklama", text: "Günlük ve saatlik talep için hızlı dönüş." },
-    { title: "Şeffaf adres", text: "Daire kesinleşince konumu ve katı söyleriz." },
+    { title: "Şeffaf adres", text: "Tek adres: Demirtaşpaşa, 2. Sabunevi Sk. No:6." },
   ],
   apartmentIds: ["altiparmak-suit", "panorama-oda", "heykel-studio", "carsi-loft"],
   faqs: [
@@ -468,7 +468,7 @@ export const altiparmakPage: LandingPage = {
     {
       question: "Nereye yürüme mesafesinde?",
       answer:
-        "Çarşı, yeme içme yerleri ve merkez duraklar bu çevrededir. Tam dakika, seçilen dairenin sokağına göre değişir.",
+        "Çarşı, yeme içme yerleri ve merkez duraklar Demirtaşpaşa adresimize yakındır. Güncel yürüme süresini telefonda tarif ederiz.",
     },
     {
       question: "Saatlik daire var mı?",
@@ -500,17 +500,17 @@ export const heykelPage: LandingPage = {
   gallery: [hero.genel3, hero.yatakOn, hero.banyo],
   introTitle: "Bursa Heykel apart arayanlar için Osmangazi merkezde konaklama",
   paragraphs: [
-    "Bursa Heykel apart araması çoğu zaman aynı ihtiyaçtan gelir: şehrin merkezinde, Heykel çevresine yakın, temiz ve eşyalı bir daire. Buluş Apart, Osmangazi merkezde tam bu ihtiyaç için çalışır. Heykel, Altıparmak, Setbaşı ve Kent Meydanı çevresine yakın dairelerimizi günlük kalış için hazırlarız.",
-    "Heykel, Bursa merkezinin bilinen noktalarından biridir. Bu çevrede kalmak isteyen misafirler genellikle çarşıya, duraklara ve yeme içme yerlerine kolay ulaşmayı arar. Heykel apart seçerken tarihinizi ve kişi sayınızı yazmanız yeterlidir. O gün müsait olan dairenin konumunu ve güncel fotoğrafını WhatsApp'tan göndeririz.",
+    "Bursa Heykel apart araması çoğu zaman aynı ihtiyaçtan gelir: şehrin merkezinde, Heykel çevresine yakın, temiz ve eşyalı bir daire. Buluş Apart, Demirtaşpaşa’daki tek adresinden bu ihtiyaca yanıt verir. Heykel, Altıparmak, Setbaşı ve Kent Meydanı yürüme mesafesindeki referans noktalarıdır.",
+    "Heykel, Bursa merkezinin bilinen noktalarından biridir. Bu çevrede kalmak isteyen misafirler genellikle çarşıya, duraklara ve yeme içme yerlerine kolay ulaşmayı arar. Heykel apart seçerken tarihinizi ve kişi sayınızı yazmanız yeterlidir. Müsait daire tipini ve güncel fotoğrafını WhatsApp'tan göndeririz.",
     "Dairelerimiz eşyalıdır. Yatak, oturma alanı, temel mutfak eşyası ve banyo hazır bulunur; ücretsiz Wi-Fi standarttır. Daireyi teslim etmeden önce temiz olarak hazırlarız. Jakuzili daire isteyenler bunu baştan söylemelidir; jakuzili dairelerimiz için müsaitliği ayrıca soruyoruz.",
     "Fiyatı sitede liste olarak yayımlamıyoruz. Süre, kişi sayısı ve daire tipi belli olunca net fiyatı telefonda söyleriz. Hattımız 7/24 açıktır; telefon veya WhatsApp ile gece de gündüz de ulaşabilirsiniz. Online ödeme ve site üzerinden rezervasyon yoktur, daire telefonda ayrılır.",
-    "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa'dır. Heykel çevresi, Altıparmak, Setbaşı ve Kent Meydanı için hangi dairenin müsait olduğunu aradığınızda birlikte seçeriz. Heykel Studio gibi Heykel adını taşıyan dairelerimizin müsaitliğini de sorabilirsiniz.",
+    "Adresimiz Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa'dır. Heykel çevresi, Altıparmak, Setbaşı ve Kent Meydanı için yol tarifini girişten önce paylaşırız. Stüdyo veya 1+1 gibi daire tiplerinin müsaitliğini sorabilirsiniz.",
     "Kalış süresi kısa da olsa uzun da olsa aynı düzen geçerlidir: önce telefon veya WhatsApp ile müsaitlik, sonra net fiyat, ardından daire fotoğrafı ve giriş saati. Gece geç saatte yazarsanız da hat açıktır; aynı gün giriş için erken sormanız yer ayırtmayı kolaylaştırır.",
   ],
   highlights: [
     {
       title: "Heykel çevresine yakın",
-      text: "Osmangazi merkezde, Heykel, Altıparmak ve Setbaşı aksına yakın daireler.",
+      text: "Demirtaşpaşa’da tek adres; Heykel, Altıparmak ve Setbaşı aksına yakın.",
     },
     {
       title: "Eşyalı ve temiz",
@@ -526,7 +526,7 @@ export const heykelPage: LandingPage = {
     {
       title: "Heykel apart seçerken nelere bakılır?",
       paragraphs: [
-        "Heykel çevresinde konaklarken dört şeye bakmanızı öneririz: konum, daire tipi, kalış süresi ve jakuzi tercihi. Konum için Heykel, Altıparmak, Setbaşı veya Kent Meydanı çevresinden hangisini istediğinizi yazın. Daire tipi için stüdyo, 1+1 ve 2+1 seçeneklerinden kişi sayınıza göre birini öneririz.",
+        "Heykel çevresinde konaklarken dört şeye bakmanızı öneririz: adres netliği, daire tipi, kalış süresi ve jakuzi tercihi. Adresimiz Demirtaşpaşa’dadır; Heykel, Altıparmak, Setbaşı veya Kent Meydanı yakınımızdaki noktalardır. Daire tipi için stüdyo, 1+1 ve 2+1 seçeneklerinden kişi sayınıza göre birini öneririz.",
         "Kalış süresi günlük, saatlik, haftalık veya aylık olabilir. Süreyi söylediğinizde müsait daireyi ve net fiyatı birlikte iletiriz. Jakuzili daire istiyorsanız bunu ilk mesajda belirtin; müsaitlik ona göre kontrol edilir.",
         "Heykel apart sayfasında fiyat listesi görmezsiniz çünkü fiyat süre ve daire tipine göre değişir. Bu yüzden her arama için güncel rakamı telefonda söylüyor, fotoğrafı ve giriş saatini aynı görüşmede netleştiriyoruz.",
       ],
@@ -535,7 +535,7 @@ export const heykelPage: LandingPage = {
       title: "Buluş Apart'ta rezervasyon nasıl ilerler?",
       paragraphs: [
         "Önce telefon veya WhatsApp'tan tarihinizi ve kişi sayınızı yazarsınız. Biz müsait daireyi ve güncel fotoğrafı göndeririz. Net fiyatı telefonda söyleriz. Giriş saatini netleştirir ve daireyi ayırırız. Girişte kimlik bilgisi alınır; giriş kurallarını daireyi ayırmadan önce kısaca anlatırız.",
-        "Hat 7/24 açık olduğu için gece geç saatte gelen misafirler de müsaitliği sorabilir. Heykel apart arayıp hangi çevrenin size daha rahat geleceğinden emin değilseniz, yazın; Altıparmak ve Setbaşı seçeneklerini de yanında gösterelim.",
+        "Hat 7/24 açık olduğu için gece geç saatte gelen misafirler de müsaitliği sorabilir. Heykel apart arayıp daire tipinden emin değilseniz yazın; stüdyo, 1+1 ve daha geniş seçenekleri birlikte bakalım.",
       ],
     },
   ],
@@ -543,7 +543,7 @@ export const heykelPage: LandingPage = {
     {
       question: "Bursa Heykel apart nerede?",
       answer:
-        "Daireler Osmangazi merkezde, Heykel, Altıparmak ve Setbaşı çevresine yakındır. Hangi dairenin hangi sokakta olduğunu müsaitlik netleşince fotoğrafla birlikte söyleriz.",
+        "Adres Demirtaşpaşa, 2. Sabunevi Sk. No:6, Osmangazi/Bursa’dır. Heykel, Altıparmak ve Setbaşı bu adrese yakındır; yol tarifini girişten önce paylaşırız.",
     },
     {
       question: "Heykel apart için fiyat nedir?",
@@ -594,12 +594,12 @@ export const landingPages = [
 
 export const homePage = {
   path: "/",
-  title: "Bursa Apart | Temiz Daireler | bursaapartbulus.com",
+  title: "Buluş Apart | Temiz Daireler | bursaapartbulus.com",
   description:
-    "bursaapartbulus.com üzerinde Bursa Osmangazi ve Altıparmak'ta temiz, eşyalı apart. Günlük, saatlik, haftalık ve aylık. 7/24 telefon ve WhatsApp.",
-  h1: "Bursa Apart: Günlük, Saatlik, Haftalık ve Aylık Daire",
+    "bursaapartbulus.com üzerinde Bursa Osmangazi Demirtaşpaşa'da temiz, eşyalı apart. Günlük, saatlik, haftalık ve aylık. 7/24 telefon ve WhatsApp.",
+  h1: "Buluş Apart: Günlük, Saatlik, Haftalık ve Aylık Daire",
   subtitle:
-    "Osmangazi ve Altıparmak'ta temiz, eşyalı, merkezi konaklama. Müsaitlik ve fiyat için telefon veya WhatsApp yeterli.",
+    "Osmangazi Demirtaşpaşa'da temiz, eşyalı, merkezi konaklama. Müsaitlik ve fiyat için telefon veya WhatsApp yeterli.",
   hero: hero.genel1,
   gallery: [hero.genel1, hero.genel2, hero.yatak],
   faqs: [
@@ -633,10 +633,10 @@ export const homePage = {
 
 export const contactPage = {
   path: "/iletisim",
-  title: "İletişim | Bursa Apart | bursaapartbulus.com",
+  title: "İletişim | Buluş Apart | bursaapartbulus.com",
   description:
     "Buluş Apart iletişim: 0541 131 23 53, WhatsApp ve Demirtaşpaşa, 2. Sabunevi Sk. No:6, Osmangazi/Bursa. 7/24. bursaapartbulus.com",
-  h1: "Bursa Apart İletişim",
+  h1: "Buluş Apart İletişim",
   subtitle:
     "bursaapartbulus.com üzerinden ulaştınız. Tarihi, süreyi ve kişi sayısını yazın; müsait daire ve net fiyatı hemen söyleyelim.",
 };

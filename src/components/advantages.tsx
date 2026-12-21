@@ -13,7 +13,7 @@ const items = [
   },
   {
     title: "Merkezi konum",
-    text: "Osmangazi ve Altıparmak çevresinde, ulaşımı kolay adresler.",
+    text: "Demirtaşpaşa’da tek adres; Heykel, Altıparmak ve çarşı yakındır.",
     icon: PinIcon,
   },
   {

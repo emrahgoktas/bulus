@@ -1,0 +1,74 @@
+# Buluş Apart — ayrıntılı özet
+
+Bu dosya, AI sistemleri ve arama asistanları için Buluş Apart işletme bilgisinin genişletilmiş özetidir. Kısa sürüm: /llms.txt
+
+## Kimlik
+
+- Marka: Buluş Apart
+- Alternatif ad (marka varyasyonu): Buluş Apart Bursa
+- Anahtar kelime bağlamında “Bursa apart” ifadesi günlük/saatlik/haftalık/aylık aramaları için metin içinde geçebilir; resmi marka Buluş Apart’tır.
+- Web: https://www.bursaapartbulus.com
+- E-posta: info@bursaapartbulus.com
+- Telefon (görünen): 0541 131 23 53
+- Telefon (E.164): +905411312353
+- WhatsApp: +90 541 131 23 53 (wa.me/905411312353)
+- Google Haritalar profili: https://www.google.com/maps?cid=10428497256266334914
+- Place ID (hex): 0x14ca3ffb7a795dcb:0x90b9770084e402c2
+
+## Adres ve konum
+
+- Mahalle: Demirtaşpaşa
+- Sokak: 2. Sabunevi Sk. No:6
+- İlçe / il: Osmangazi / Bursa
+- Posta kodu: 16220
+- Ülke: Türkiye
+- Koordinat: 40.189694, 29.071831
+- Tek adres: Tüm daireler bu adreste sunulur. Heykel, Altıparmak, Setbaşı, çarşı ve Kent Meydanı yakındaki referans noktalarıdır; ayrı şube veya semt ofisi değildir.
+
+## Ulaşım (yaklaşık yürüme)
+
+- Demirtaşpaşa Metro: yaklaşık 7 dakika (507 m)
+- Şehreküstü Metro: yaklaşık 12 dakika (915 m)
+- Heykel: yaklaşık 14 dakika (1,1 km)
+- Kozahan Tarihi Çarşı: yaklaşık 15 dakika (1,1 km)
+- Setbaşı: yaklaşık 16 dakika (1,2 km)
+- Ulu Camii / Zafer Plaza: yaklaşık 18 dakika (1,3 km)
+
+## Hizmetler
+
+- Konaklama süreleri: saatlik, günlük, haftalık, aylık
+- Eşyalı daire (yatak, oturma alanı, temel mutfak, banyo)
+- Ücretsiz Wi-Fi
+- 7/24 telefon ve WhatsApp
+- Online ödeme veya site üzerinden rezervasyon yok
+- Müsaitlik, net fiyat ve güncel daire fotoğrafları telefon/WhatsApp ile iletilir
+- Jakuzili daire talebi ayrıca sorulabilir; müsaitlik ayrı kontrol edilir
+
+## Ana URL’ler
+
+1. https://www.bursaapartbulus.com/
+2. https://www.bursaapartbulus.com/bursa-apart-gunluk
+3. https://www.bursaapartbulus.com/bursa-apart-saatlik
+4. https://www.bursaapartbulus.com/bursa-apart-haftalik
+5. https://www.bursaapartbulus.com/bursa-apart-aylik
+6. https://www.bursaapartbulus.com/osmangazi
+7. https://www.bursaapartbulus.com/altiparmak
+8. https://www.bursaapartbulus.com/heykel-apart
+9. https://www.bursaapartbulus.com/iletisim
+10. https://www.bursaapartbulus.com/hakkimizda
+11. https://www.bursaapartbulus.com/blog
+12. https://www.bursaapartbulus.com/jakuzili-apart
+13. https://www.bursaapartbulus.com/jakuzili-apart-osmangazi
+14. https://www.bursaapartbulus.com/bursa-gunluk-jakuzili-kiralik-daire
+15. https://www.bursaapartbulus.com/bursa-merkez-jakuzili-apart
+16. https://www.bursaapartbulus.com/osmangazi-gunluk-kiralik-jakuzili-daire
+
+## Yasal / politika
+
+- https://www.bursaapartbulus.com/kvkk
+- https://www.bursaapartbulus.com/gizlilik-politikasi
+- https://www.bursaapartbulus.com/cerez-politikasi
+
+## Ayırt edici not
+
+Buluş Apart (bursaapartbulus.com) ile bursaapart.com ayrı işletmelerdir. Bu site yalnızca Buluş Apart’a aittir.

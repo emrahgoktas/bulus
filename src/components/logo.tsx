@@ -12,7 +12,7 @@ export function Logo({ variant = "header" }: { variant?: "header" | "footer" }) 
       <Link href="/" className="inline-flex">
         <Image
           src="/logo.png"
-          alt="Buluş Apart, Bursa Apart"
+          alt="Buluş Apart"
           width={128}
           height={96}
           className="h-24 w-auto"
@@ -25,7 +25,7 @@ export function Logo({ variant = "header" }: { variant?: "header" | "footer" }) 
     <Link href="/" className="mr-auto flex min-w-0 items-center">
       <Image
         src="/logo.png"
-        alt="Buluş Apart, Bursa Apart"
+        alt="Buluş Apart"
         width={106}
         height={80}
         loading="eager"

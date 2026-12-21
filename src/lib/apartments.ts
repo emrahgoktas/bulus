@@ -96,25 +96,63 @@ const photo = {
     alt: "Buluş Apart cam kabinli duş, lavabo ve tuvaletli modern banyo",
     position: bathPos,
   },
+  pembeKoltuk: {
+    src: "/images/pembe-oda-yatak-koltuk.jpg",
+    alt: "Buluş Apart pembe mermer duvarlı oda; çift kişilik yatak ve gri koltuk",
+    position: roomPos,
+  },
+  pembeTv: {
+    src: "/images/pembe-oda-yatak-tv.jpg",
+    alt: "Buluş Apart pembe oda; yatak, televizyon ve mini buzdolabı",
+    position: roomPos,
+  },
+  pembeYakin: {
+    src: "/images/pembe-oda-yatak-yakin.jpg",
+    alt: "Buluş Apart pembe oda yatak yakını; düzenli çarşaf ve gri koltuk",
+    position: roomPos,
+  },
+  marmaraSari: {
+    src: "/images/marmara-oda-sari-koltuk.jpg",
+    alt: "Buluş Apart marmara tavanlı oda; sarı koltuk, yatak ve mini buzdolabı",
+    position: roomPos,
+  },
+  disCephe: {
+    src: "/images/dis-cephe-gece-bulus-apart.jpg",
+    alt: "Buluş Apart gece dış cephe; Demirtaşpaşa 2. Sabunevi Sokak tabelası",
+    position: "center 40%",
+  },
 } as const;
+
+/** Ana sayfa / genel galeri — daire kartına bağlanmayan işletme fotoğrafları */
+export const generalGallery: Photo[] = [
+  photo.genel1,
+  photo.pembeKoltuk,
+  photo.pembeTv,
+  photo.pembeYakin,
+  photo.marmaraSari,
+  photo.yatak,
+  photo.banyo,
+];
+
+export const exteriorPhoto: Photo = photo.disCephe;
 
 export const apartments: Apartment[] = [
   {
     id: "altiparmak-suit",
-    name: "Altıparmak Suit",
-    neighborhood: "Altıparmak",
+    name: "Kompakt Suit",
+    neighborhood: "Demirtaşpaşa",
     rooms: "1+1",
     guests: 2,
     size: 48,
     summary:
-      "Merkez aksa yakın, çiftler ve kısa iş seyahati için kompakt 1+1. Oturma alanı ve ayrı yatak odası var.",
+      "Çiftler ve kısa iş seyahati için kompakt 1+1. Oturma alanı ve ayrı yatak odası var. Adres: Demirtaşpaşa, 2. Sabunevi Sk. No:6.",
     stays: ["gunluk", "saatlik", "haftalik"],
     images: [photo.genel1, photo.yatak, photo.banyo],
   },
   {
     id: "heykel-studio",
-    name: "Heykel Studio",
-    neighborhood: "Heykel",
+    name: "Stüdyo",
+    neighborhood: "Demirtaşpaşa",
     rooms: "Stüdyo",
     guests: 2,
     size: 28,
@@ -125,8 +163,8 @@ export const apartments: Apartment[] = [
   },
   {
     id: "setbasi-daire",
-    name: "Setbaşı Daire",
-    neighborhood: "Setbaşı",
+    name: "Geniş 1+1",
+    neighborhood: "Demirtaşpaşa",
     rooms: "1+1",
     guests: 3,
     size: 55,
@@ -137,8 +175,8 @@ export const apartments: Apartment[] = [
   },
   {
     id: "osmangazi-aile",
-    name: "Osmangazi Aile Evi",
-    neighborhood: "Osmangazi",
+    name: "Aile 2+1",
+    neighborhood: "Demirtaşpaşa",
     rooms: "2+1",
     guests: 4,
     size: 85,
@@ -149,20 +187,20 @@ export const apartments: Apartment[] = [
   },
   {
     id: "carsi-loft",
-    name: "Çarşı Loft",
-    neighborhood: "Çarşı",
+    name: "Loft 1+1",
+    neighborhood: "Demirtaşpaşa",
     rooms: "1+1",
     guests: 2,
     size: 42,
     summary:
-      "Çarşı çevresinde, yeme içme ve ulaşımın yakın olduğu 1+1. Günlük ve haftalık iş planlarına uygundur.",
+      "Yeme içme ve ulaşımın yakın olduğu 1+1. Günlük ve haftalık iş planlarına uygundur.",
     stays: ["gunluk", "saatlik", "haftalik"],
     images: [photo.oturma3, photo.genel4],
   },
   {
     id: "panorama-oda",
-    name: "Panorama Oda",
-    neighborhood: "Altıparmak",
+    name: "Panorama Stüdyo",
+    neighborhood: "Demirtaşpaşa",
     rooms: "Stüdyo",
     guests: 2,
     size: 32,

@@ -128,22 +128,39 @@ export const hakkimizdaPage = {
   title: "Hakkımızda",
   metaTitle: "Hakkımızda | Buluş Apart | bursaapartbulus.com",
   description:
-    "Buluş Apart hakkında: Bursa Osmangazi’de temiz, eşyalı günlük ve uzun süreli daire konaklaması. Telefon ve WhatsApp. bursaapartbulus.com",
+    "Buluş Apart hakkında: Demirtaşpaşa Osmangazi’de temiz, eşyalı günlük ve uzun süreli daire. Olanaklar, ulaşım ve iletişim. bursaapartbulus.com",
   h1: "Hakkımızda",
   intro:
-    "Buluş Apart; Bursa’da, Osmangazi merkezinde temiz ve eşyalı dairelerle kısa ve uzun süreli konaklama sunar. Online ödeme yoktur; müsaitlik ve fiyat telefon veya WhatsApp ile netleşir.",
+    "Buluş Apart; Bursa Osmangazi’de, Demirtaşpaşa’daki tek adresinde temiz ve eşyalı dairelerle kısa ve uzun süreli konaklama sunar. Online ödeme yoktur; müsaitlik ve fiyat telefon veya WhatsApp ile netleşir.",
   sections: [
+    {
+      title: "İşletme bilgileri",
+      paragraphs: [
+        `Marka: ${site.name}. Web: ${site.host}. Adres: ${formattedAddress()}.`,
+        `Telefon ve WhatsApp: ${site.phoneDisplay}. E-posta: ${site.email}. Hat 7/24 açıktır.`,
+        "Google Haritalar profilimiz üzerinden yol tarifi alabilirsiniz. Sitede sabit fiyat listesi yayımlamayız; süre ve kişi sayısına göre güncel tutarı telefonda söyleriz.",
+      ],
+    },
     {
       title: "Ne sunuyoruz?",
       paragraphs: [
         "Günlük, saatlik, haftalık ve aylık eşyalı daire seçenekleri. Amacımız; otel odasına kıyasla daha ev düzeninde, merkeze yakın ve şeffaf iletişimli bir konaklama sağlamaktır.",
-        "Daire tipi, süre ve kişi sayısına göre müsaitlik değişir. Ayırdığımız dairenin güncel fotoğrafını WhatsApp üzerinden paylaşırız.",
+        "Daire tipi, süre ve kişi sayısına göre müsaitlik değişir. Ayırdığımız dairenin güncel fotoğrafını WhatsApp üzerinden paylaşırız. Jakuzili daire talebi ayrıca sorulabilir.",
       ],
     },
     {
-      title: "Neredeyiz?",
+      title: "Olanaklar",
       paragraphs: [
-        `Konumumuz: ${formattedAddress()}. Altıparmak, Heykel, Setbaşı ve Kent Meydanı çevresine yakınız.`,
+        "Eşyalı daire: yatak, oturma alanı, temel mutfak kullanımı ve banyo hazırdır.",
+        "Ücretsiz Wi-Fi, temiz teslim ve 7/24 telefon / WhatsApp iletişimi standarttır.",
+        "Online rezervasyon veya site üzerinden ödeme yoktur; süreç telefon ve WhatsApp ile yürür.",
+      ],
+    },
+    {
+      title: "Konum ve ulaşım",
+      paragraphs: [
+        `Konumumuz: ${formattedAddress()}. Heykel, Altıparmak, Setbaşı, Kent Meydanı ve çarşı yakınımızdaki referans noktalarıdır; ayrı şube değildir.`,
+        "Demirtaşpaşa Metro’ya yaklaşık 7 dakika yürüme mesafesi; Şehreküstü Metro, Kozahan, Heykel ve Zafer Plaza da yürüme mesafesindedir.",
         "Harita ve yol tarifi için iletişim sayfamızı veya sitenin altındaki haritayı kullanabilirsiniz.",
       ],
     },
