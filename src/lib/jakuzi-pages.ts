@@ -89,7 +89,7 @@ export const jakuziPages: JakuziPage[] = [
         paragraphs: [
           "Jakuzili apart, içinde jakuzi bulunan eşyalı bir dairedir. Buluş Apart bu daireleri Bursa'da, Osmangazi ilçesinde sunar. Jakuzi her dairede yoktur. Hangi dairenin jakuzili olduğunu ve seçtiğiniz tarihte boş olup olmadığını telefon veya WhatsApp konuşmasında söyleriz.",
           "Sitedeki görseller daire tiplerini gösterir. Kalacağınız jakuzili dairenin güncel fotoğrafını, yer ayırmadan önce WhatsApp'tan göndeririz. Odayı, jakuziyi ve eşyayı böylece gelmeden görürsünüz. Sitede ödeme alınmaz ve otomatik rezervasyon yoktur.",
-          "Buluş Apart ve Bursa Apart aynı yerin iki adıdır. bursaapartbulus.com üzerinden gelen misafir de bu dairelere bakar. Jakuzili seçenek, eşyalı dairenin bir türüdür; ayrı bir tesis değildir. Jakuzi istediğinizi ilk mesajda yazın. Böylece boş olan jakuzili daireye bakarız, jakuzi istemiyorsanız onu da açıkça söylersiniz.",
+          "Buluş Apart, bursaapartbulus.com üzerinden ulaştığınız işletmedir. Jakuzili seçenek, eşyalı dairenin bir türüdür; ayrı bir tesis değildir. Jakuzi istediğinizi ilk mesajda yazın. Böylece boş olan jakuzili daireye bakarız, jakuzi istemiyorsanız onu da açıkça söylersiniz.",
         ],
       },
       {
@@ -196,11 +196,11 @@ export const jakuziPages: JakuziPage[] = [
         ],
       },
       {
-        title: "Demirtaşpaşa ve çevre semtler",
+        title: "Demirtaşpaşa ve yakın noktalar",
         showMap: true,
         paragraphs: [
           `Kapımız ${address} adresindedir. Heykel ve Setbaşı aksı, Altıparmak ve Kent Meydanı çevresi buradan tarif edilir. Çarşıya yakın durmak isteyen misafir bunu baştan yazar.`,
-          "Daire kesinleşince konumunu ve katını fotoğrafla birlikte iletiriz. Ana aks hareketlidir. Daha sakin bir ara sokak istiyorsanız mesajda belirtin, o anki boş daireye göre bakalım. Haritayı aşağıdaki adres kutusundan açabilirsiniz.",
+          "Daire tipi kesinleşince katını fotoğrafla birlikte iletiriz. Adres Demirtaşpaşa’da sabittir. Daha sakin bir kat veya oda düzeni istiyorsanız mesajda belirtin. Haritayı aşağıdaki adres kutusundan açabilirsiniz.",
           "Demirtaşpaşa, Osmangazi'nin merkez tarafındadır. Altıparmak'a, Heykel'e, Setbaşı'na ve Kent Meydanı'na buradan tarif verilir. Çarşı da bu çevrededir. Dairenin katı ve sokağı fotoğrafla birlikte gider. Adresi ezberlemeniz gerekmez; girişten önce yazarız. Haritadaki adres ile yazışmada söylenen sokak aynı kapıya aittir.",
         ],
       },
@@ -254,12 +254,12 @@ export const jakuziPages: JakuziPage[] = [
     faqs: [
       {
         question: "Jakuzili apart Osmangazi'de nerede?",
-        answer: `Adres ${address}. Altıparmak, Heykel, Setbaşı ve Kent Meydanı bu çevrededir. Dairenin sokağını ayırınca söyleriz.`,
+        answer: `Adres ${address}. Altıparmak, Heykel, Setbaşı ve Kent Meydanı bu adrese yakındır; yol tarifini girişten önce paylaşırız.`,
       },
       {
-        question: "Heykel veya Setbaşı tarafını isteyebilir miyim?",
+        question: "Heykel veya Setbaşı tarafına yakın mısınız?",
         answer:
-          "Tercihinizi baştan yazın. O an müsait olan jakuzili dairenin konumunu paylaşırız. Her sokak aynı noktaya aynı biçimde bağlanmaz.",
+          "Evet; tek adresimiz Demirtaşpaşa’dadır ve bu noktalara yakındır. Jakuzili daire müsaitliğini ve fotoğrafını telefonda paylaşırız.",
       },
       {
         question: "Wi-Fi var mı?",
@@ -285,7 +285,7 @@ export const jakuziPages: JakuziPage[] = [
     title: "Bursa Günlük Jakuzili Kiralık Daire | Buluş Apart | bursaapartbulus.com",
     description:
       "Bursa günlük jakuzili kiralık daire. Osmangazi'de temiz, eşyalı, Wi-Fi'lı konaklama. Net fiyat için 7/24 arayın. bursaapartbulus.com",
-    h1: "Bursa Apart: Osmangazi Merkezde Eşyalı & Jakuzili Daireler",
+    h1: "Buluş Apart: Osmangazi Merkezde Eşyalı & Jakuzili Daireler",
     subtitle:
       "Bir gece için jakuzili, eşyalı ve temiz daire. Osmangazi merkezde, Wi-Fi hazır. Net fiyat için telefonla veya WhatsApp'tan ulaşın.",
     gallery: [photo.genel2, photo.yatakOn, photo.banyo],
@@ -397,17 +397,17 @@ export const jakuziPages: JakuziPage[] = [
         title: "Merkezde jakuzili apart",
         paragraphs: [
           "Bursa merkez jakuzili apart, şehrin dışında değil Osmangazi'nin içindeki bir dairedir. Buluş Apart, Demirtaşpaşa'da eşyalı daire sunar ve bunların bir kısmı jakuzilidir. Merkeze inen misafir jakuziyi kendi dairesinde kullanır.",
-          "Ardından Altıparmak, Heykel, Setbaşı veya Kent Meydanı tarafına çıkar. Hangi dairenin o tarihte jakuzili ve boş olduğu telefonda belli olur. Üç semti birden aynı daireye bağladığımızı iddia etmeyiz; boş olanın yerini söyleriz.",
-          "Merkez jakuzili apart, Bursa'nın içindeki bir ev düzenidir. Misafir banko başında değil, kendi dairesinde kalır. Jakuzi o dairenin içindedir. Kapı Demirtaşpaşa'dadır. Semt tercihiniz varsa onu mesaja ekleyin. Tercih yazılmazsa o an boş olanı söyleriz.",
+          "Ardından Altıparmak, Heykel, Setbaşı veya Kent Meydanı tarafına çıkar. Hangi dairenin o tarihte jakuzili ve boş olduğu telefonda belli olur. Tek adres Demirtaşpaşa’dadır; bu semt adları yakındaki noktaları tarif eder.",
+          "Merkez jakuzili apart, Bursa'nın içindeki bir ev düzenidir. Misafir banko başında değil, kendi dairesinde kalır. Jakuzi o dairenin içindedir. Kapı Demirtaşpaşa'dadır. Daire tipi veya jakuzi tercihiniz varsa onu mesaja ekleyin.",
         ],
       },
       {
         title: "Altıparmak, Heykel, Setbaşı ve Kent Meydanı",
         showMap: true,
         paragraphs: [
-          `Merkez dediğimiz çevre Altıparmak, Heykel, Setbaşı, Kent Meydanı ve çarşıdır. Adres ${address}. Bu noktalara gidişi, dairenin sokağına göre tarif ederiz. Sitede tek bir süre yazmayız.`,
-          "Daha sakin bir ara sokak istiyorsanız bunu baştan söyleyin. Ana aks hareketlidir. Kent Meydanı çevresi için de aynı hattan sorabilirsiniz. Daire seçilince katını ve konumunu fotoğrafla iletiriz.",
-          "Altıparmak hareketli bir akstır. Heykel ve Setbaşı da merkezin bilinen duraklarındandır. Kent Meydanı çevresi için de aynı hattan yazılır. Çarşıya inmek isteyen misafir bunu söyler. Boş dairenin yerini o günkü müsaitliğe göre tarif ederiz.",
+          `Merkez dediğimiz çevre Altıparmak, Heykel, Setbaşı, Kent Meydanı ve çarşıdır. Adres ${address}. Bu noktalara gidişi bu sabit adrese göre tarif ederiz. Sitede tek bir süre yazmayız.`,
+          "Daha sakin bir kat veya oda düzeni istiyorsanız bunu baştan söyleyin. Ana aks hareketlidir. Kent Meydanı çevresi için de aynı hattan sorabilirsiniz. Daire seçilince katını fotoğrafla iletiriz.",
+          "Altıparmak hareketli bir akstır. Heykel ve Setbaşı da merkezin bilinen duraklarındandır. Kent Meydanı çevresi için de aynı hattan yazılır. Çarşıya inmek isteyen misafir bunu söyler. Yol tarifini girişten önce paylaşırız.",
         ],
       },
       {
@@ -534,7 +534,7 @@ export const jakuziPages: JakuziPage[] = [
         paragraphs: [
           `Net fiyat için telefonla veya WhatsApp'tan ulaşın. Numara ${phone}, hat 7/24. bursaapartbulus.com üzerinden yazıyorsanız tarihi ve süreyi eklemeniz yeter.`,
           "Günlük jakuzili daireyi, fotoğrafını ve net fiyatı size döneriz. Geliş saatini aynı konuşmada netleştiririz. Gece de yazabilirsiniz. Müsait daire varsa gece giriş yapılır.",
-          "Osmangazi günlük jakuzili daire; Heykel, Setbaşı, Altıparmak ve Kent Meydanı çevresinden sorulur. Çarşı da bu merkezdedir. Adres Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa olarak sabittir. Sokağı daire seçilince tarif ederiz. Giriş, müsait daire varsa telefonda netleşir. Kimlik kısa kalışta alınır ve kurallar baştan anlatılır.",
+          "Osmangazi günlük jakuzili daire; Heykel, Setbaşı, Altıparmak ve Kent Meydanı çevresinden sorulur. Çarşı da bu merkezdedir. Adres Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa olarak sabittir. Yol tarifini girişten önce paylaşırız. Giriş, müsait daire varsa telefonda netleşir. Kimlik kısa kalışta alınır ve kurallar baştan anlatılır.",
         ],
       },
     ],
@@ -573,7 +573,7 @@ export const jakuziPages: JakuziPage[] = [
       },
       {
         question: "Günlük jakuzili dairenin adresi neresi?",
-        answer: `${address}. Heykel, Setbaşı, Altıparmak ve Kent Meydanı çevresindeyiz. Sokağı daire seçilince söyleriz.`,
+        answer: `${address}. Heykel, Setbaşı, Altıparmak ve Kent Meydanı bu adrese yakındır; yol tarifini girişten önce paylaşırız.`,
       },
       {
         question: "Wi-Fi ve mutfak günlük planda da var mı?",

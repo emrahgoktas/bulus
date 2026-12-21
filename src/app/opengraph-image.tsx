@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Bursa Apart — günlük, saatlik, haftalık ve aylık daire";
+export const alt = "Buluş Apart — günlük, saatlik, haftalık ve aylık daire";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default async function OpenGraphImage() {
           >
             B
           </div>
-          <div style={{ fontSize: 32, color: "#222222", fontWeight: 700 }}>Bursa Apart</div>
+          <div style={{ fontSize: 32, color: "#222222", fontWeight: 700 }}>Buluş Apart</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, fontWeight: 700, color: "#222222", lineHeight: 1.15 }}>

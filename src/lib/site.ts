@@ -2,10 +2,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bursaapartbulus
 
 export const site = {
   name: "Buluş Apart",
-  alternateName: "Bursa Apart",
-  shortName: "Bursa Apart",
+  alternateName: "Buluş Apart Bursa",
+  shortName: "Buluş Apart",
   description:
-    "Buluş Apart (Bursa Apart): Demirtaşpaşa, 2. Sabunevi Sk. No:6, Osmangazi/Bursa. Temiz, eşyalı günlük, saatlik, haftalık ve aylık daire. 7/24 telefon ve WhatsApp.",
+    "Buluş Apart: Demirtaşpaşa, 2. Sabunevi Sk. No:6, Osmangazi/Bursa. Temiz, eşyalı günlük, saatlik, haftalık ve aylık daire. 7/24 telefon ve WhatsApp.",
   url: siteUrl,
   host: new URL(siteUrl).host,
   phoneDisplay: "0541 131 23 53",
@@ -26,6 +26,7 @@ export const site = {
     longitude: 29.071831,
   },
   placeId: "0x14ca3ffb7a795dcb:0x90b9770084e402c2",
+  mapsCidUrl: "https://www.google.com/maps?cid=10428497256266334914",
   mapQuery: "Buluş Apart, Demirtaşpaşa, 2. Sabunevi Sk. No:6, 16220 Osmangazi/Bursa",
   priceRange: "₺₺",
 } as const;
@@ -47,11 +48,11 @@ export const districtLinks = [
 ] as const;
 
 const pageNames: Record<string, string> = {
-  "/": "Bursa Apart",
-  "/bursa-apart-gunluk": "Bursa Apart Günlük",
-  "/bursa-apart-saatlik": "Bursa Apart Saatlik",
-  "/bursa-apart-haftalik": "Bursa Apart Haftalık",
-  "/bursa-apart-aylik": "Bursa Apart Aylık",
+  "/": "Buluş Apart",
+  "/bursa-apart-gunluk": "Buluş Apart Günlük",
+  "/bursa-apart-saatlik": "Buluş Apart Saatlik",
+  "/bursa-apart-haftalik": "Buluş Apart Haftalık",
+  "/bursa-apart-aylik": "Buluş Apart Aylık",
   "/iletisim": "iletişim",
   "/blog": "blog",
   "/osmangazi": "Osmangazi apart",
@@ -70,7 +71,7 @@ const pageNames: Record<string, string> = {
 
 export function pageNameFromPath(pathname: string) {
   if (pathname.startsWith("/blog/")) return "blog";
-  return pageNames[pathname] ?? "Bursa Apart";
+  return pageNames[pathname] ?? "Buluş Apart";
 }
 
 export function phoneHref() {

@@ -1,5 +1,6 @@
 import type { Photo } from "@/lib/apartments";
 import type { FaqItem } from "@/lib/content";
+import { faqBlogPosts } from "@/lib/blog-faq-posts";
 import { site } from "@/lib/site";
 
 export type BlogTextPart = string | { href: string; text: string };
@@ -222,6 +223,7 @@ export const blogPosts: BlogPost[] = [
     relatedSlugs: [
       "sevgilimle-degisik-ne-yapabilirim-bursa",
       "gunluk-kiralik-daire-icin-ne-gerekli",
+      "apart-ve-otel-arasindaki-fark-nedir",
     ],
     ctaTitle: "Merkezde sakin bir daire için yazın",
     ctaText:
@@ -626,7 +628,11 @@ export const blogPosts: BlogPost[] = [
           "Hayır. Genel bilgilendirmedir. Karar vermeden önce resmi metinlere ve gerektiğinde uzmana başvurun.",
       },
     ],
-    relatedSlugs: ["gunluk-ev-kiralamaya-ne-denir", "gunluk-kiralik-daire-icin-ne-gerekli"],
+    relatedSlugs: [
+      "gunluk-ev-kiralamaya-ne-denir",
+      "gunluk-kiralik-daire-icin-ne-gerekli",
+      "bulus-apart-fiyatlari-ne-kadar",
+    ],
     ctaTitle: "Bursa’da günlük konaklama için sorun",
     ctaText:
       "Tarih ve kişi sayınızı yazın. Osmangazi merkezde müsait daireyi ve net fiyatı telefon veya WhatsApp ile söyleyelim.",
@@ -822,7 +828,11 @@ export const blogPosts: BlogPost[] = [
           "Saatlik, günlük, haftalık ve aylık. Süreyi söyleyin; müsait daireyi ve net fiyatı iletelim.",
       },
     ],
-    relatedSlugs: ["gunluk-apartlar-yasal-mi", "gunluk-kiralik-daire-icin-ne-gerekli"],
+    relatedSlugs: [
+      "gunluk-apartlar-yasal-mi",
+      "gunluk-kiralik-daire-icin-ne-gerekli",
+      "apart-ve-otel-arasindaki-fark-nedir",
+    ],
     ctaTitle: "Günlük apart için müsaitlik sorun",
     ctaText:
       "Kaç gece ve kaç kişi kalacağınızı yazın. Merkezdeki boş daireyi ve fiyatı hemen dönelim.",
@@ -1002,7 +1012,7 @@ export const blogPosts: BlogPost[] = [
             "Çift olarak sakin bir gün planlıyorsanız da aynı süreç geçerlidir. Önce daireyi ayırın, sonra Tophane veya çarşı rotasını kurun. Merkezde kalmak, programa esneklik katar.",
           ],
           [
-            "Kısaca: gerekli olan evrak listesi abartılı değildir. Geçerli kimlik, net tarih, kişi sayısı ve güvenilir bir telefon hattı ile süreç tamamlanır. Geri kalanı işletmeyle açık konuşarak netleştirilir; emin olmadığınız her kalemi girişten önce sorun. Bursa Osmangazi merkezde kalmayı planlıyorsanız Heykel veya Altıparmak tercihinizi de yazın; müsait daireyi buna göre önerelim.",
+            "Kısaca: gerekli olan evrak listesi abartılı değildir. Geçerli kimlik, net tarih, kişi sayısı ve güvenilir bir telefon hattı ile süreç tamamlanır. Geri kalanı işletmeyle açık konuşarak netleştirilir; emin olmadığınız her kalemi girişten önce sorun. Bursa Osmangazi merkezde kalmayı planlıyorsanız daire tipi ve süre tercihinizi yazın; müsait daireyi buna göre önerelim.",
           ],
         ],
       },
@@ -1034,15 +1044,20 @@ export const blogPosts: BlogPost[] = [
           "Süre ve kişi sayısıyla 0541 131 23 53 veya WhatsApp’tan yazın. Net fiyatı telefonda söyleriz.",
       },
     ],
-    relatedSlugs: ["gunluk-apartlar-yasal-mi", "gunluk-ev-kiralamaya-ne-denir"],
+    relatedSlugs: [
+      "gunluk-apartlar-yasal-mi",
+      "gunluk-ev-kiralamaya-ne-denir",
+      "bursada-gunluk-apart-daireler-sahibinden",
+    ],
     ctaTitle: "Günlük daire için checklist’i tamamlayın",
     ctaText:
       "Tarih, kişi sayısı ve tercihinizi yazın. Müsait daireyi, fotoğrafını ve net fiyatı hemen iletelim.",
   },
+  ...faqBlogPosts,
 ];
 
 export function getAllBlogPosts() {
-  return blogPosts;
+  return [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 }
 
 export function getBlogPost(slug: string) {

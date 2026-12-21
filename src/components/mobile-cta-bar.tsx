@@ -133,7 +133,7 @@ export function MobileCtaFallback() {
       <div className={barInnerClassName}>
         <PhoneLink size="lg" label="Hemen Ara" className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap" />
         <WhatsAppLink
-          pageName="Bursa Apart"
+          pageName="Buluş Apart"
           size="lg"
           label="WhatsApp'tan Sor"
           className="w-full gap-1.5 px-1.5 text-[13px] leading-none whitespace-nowrap"

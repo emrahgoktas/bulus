@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <Logo variant="footer" />
-          <p className="mt-3 text-sm font-bold text-ink">Buluş Apart · Bursa Apart</p>
+          <p className="mt-3 text-sm font-bold text-ink">{site.name}</p>
           <p className="mt-2 text-sm leading-6 text-muted">
             Demirtaşpaşa, Osmangazi’de günlük, saatlik, haftalık ve aylık eşyalı daire.
           </p>

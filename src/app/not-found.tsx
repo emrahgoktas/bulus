@@ -20,7 +20,7 @@ export default function NotFound() {
           Ana sayfaya dön
         </Link>
         <PhoneLink className="w-full sm:w-auto" />
-        <WhatsAppLink pageName="Bursa Apart" className="w-full sm:w-auto" />
+        <WhatsAppLink pageName="Buluş Apart" className="w-full sm:w-auto" />
       </div>
     </section>
   );
