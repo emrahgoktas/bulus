@@ -6,8 +6,10 @@ const FARM_JA4 = new Set([
   "t13d1516h2_8daaf6152771_806a8c22fdea",
 ]);
 
+// Arama + SEO crawler'ları ve AI/LLM botları (masaüstü tarayıcı engeline takılmasın).
+// Reklam tıklama koruması (DubixGuard / farm / mobil tarayıcı filtresi) değişmez.
 const CRAWLERS =
-  /AdsBot-Google|Mediapartners-Google|Googlebot|Google-InspectionTool|bingbot|AhrefsBot|SemrushBot|meta-webindexer|PTST\/|Chrome-Lighthouse/i;
+  /AdsBot-Google|Mediapartners-Google|Googlebot|Google-InspectionTool|bingbot|AhrefsBot|SemrushBot|meta-webindexer|PTST\/|Chrome-Lighthouse|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|ClaudeBot|anthropic|Google-Extended|Applebot-Extended|Bytespider|CCBot/i;
 
 const OTHER_BROWSER =
   /SamsungBrowser|OPR\/|Opera Mini|UCBrowser|YaBrowser|Edg\/|EdgA\/|EdgiOS|FxiOS|OPiOS|DuckDuckGo|FBAN|FBAV|Instagram|TikTok|Bytedance|MicroMessenger|GSA\/|Firefox\/|wv\)/i;
